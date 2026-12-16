@@ -88,6 +88,50 @@ paths:
     $ref: '#/paths/~1peso'
   /api/v1/scale:
     $ref: '#/paths/~1peso'
+  /api/v1/scale/plu-status:
+    $ref: '#/paths/~1scale~1plu-status'
+  /bascula/plu-status:
+    $ref: '#/paths/~1scale~1plu-status'
+  /api/v1/scale/sync-plu:
+    $ref: '#/paths/~1scale~1sync-plu'
+  /bascula/sync-plu:
+    $ref: '#/paths/~1scale~1sync-plu'
+  /scale/plu-status:
+    get:
+      summary: Diagnóstico de Básculas Etiquetadoras Rongta (RLS1000 / RLS1100) en Red LAN
+      description: Verifica alcanzabilidad TCP de las IPs configuradas en [rongta_scales] y el estado del archivo local PLU_RONGTA_LATEST.txt.
+      tags:
+        - Báscula (Scale)
+      responses:
+        '200':
+          description: Estado de las básculas Rongta en red LAN.
+          content:
+            application/json:
+              schema:
+                type: object
+  /scale/sync-plu:
+    post:
+      summary: Sincronizar Catálogo PLU hacia Básculas Etiquetadoras Rongta (RLS1000 / RLS1100)
+      description: Guarda el archivo TSV PLU_RONGTA_LATEST.txt en disco local y transmite los PLUs por TCP a cada IP de báscula Rongta configurada o recibida en el payload.
+      tags:
+        - Báscula (Scale)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Sincronización de PLU completada.
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Payload de PLU vacío o inválido.
+        '502':
+          description: Ninguna báscula en red respondió a la transmisión TCP.
   /api/v1/ticket:
     $ref: '#/paths/~1ticket'
   /api/v1/print/ticket:
@@ -216,6 +260,64 @@ paths:
           $ref: '#/components/responses/AdminUnauthorized'
         '403':
           $ref: '#/components/responses/AdminForbidden'
+  /api/v1/admin/restart:
+    post:
+      summary: Reiniciar ordenadamente el servicio para que el gestor del SO lo relance
+      security: *adminSecurity
+      responses:
+        '202':
+          description: Reinicio aceptado; el proceso se cierra tras 300ms para ser relanzado por NSSM, systemd o launchd.
+        '401':
+          $ref: '#/components/responses/AdminUnauthorized'
+        '403':
+          $ref: '#/components/responses/AdminForbidden'
+
+  /api/v1/diagnostics/doctor:
+    get:
+      summary: Ejecutar diagnóstico de solo lectura (configuración, puertos, drivers e impresoras)
+      security: *adminSecurity
+      responses:
+        '200':
+          description: Reporte estructurado con resumen ok/warn/fail y lista de chequeos.
+        '401':
+          $ref: '#/components/responses/AdminUnauthorized'
+        '403':
+          $ref: '#/components/responses/AdminForbidden'
+        '500':
+          description: Error interno ejecutando el diagnóstico.
+
+  /api/v1/diagnostics/support-bundle:
+    get:
+      summary: Descargar paquete de soporte sanitizado (sin api_key ni admin_key)
+      security: *adminSecurity
+      responses:
+        '200':
+          description: Archivo JSON adjunto con configuración sanitizada, hardware, doctor y logs redactados.
+          content:
+            application/json:
+              schema:
+                type: object
+        '401':
+          $ref: '#/components/responses/AdminUnauthorized'
+        '403':
+          $ref: '#/components/responses/AdminForbidden'
+
+  /api/v1/scale/autodetect:
+    post:
+      summary: Escanear puertos seriales y detectar automáticamente el perfil de báscula activo
+      security: *adminSecurity
+      responses:
+        '200':
+          description: Resultado de auto-detección con puerto y perfil ganador o detalle de intentos.
+        '409':
+          description: Lectura de báscula en curso; reintente en un segundo.
+        '401':
+          $ref: '#/components/responses/AdminUnauthorized'
+        '403':
+          $ref: '#/components/responses/AdminForbidden'
+        '500':
+          description: Error interno ejecutando la auto-detección.
+
   /api/v1/config:
     get:
       summary: Configuración administrativa y hardware detectado
