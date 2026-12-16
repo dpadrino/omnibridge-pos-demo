@@ -60,7 +60,7 @@ del reemplazo, retienen respaldos y comprueban gestor + HTTP antes de anunciar
 indicado solo selecciona la comprobación; no modifica la configuración guardada.
 No se elimina automáticamente la cuarentena de Gatekeeper.
 
-[Guía de despliegue y recuperación](docs/DEPLOYMENT_GUIDE.md) |
+[Guía de despliegue y recuperación](docs/DEPLOYMENT_GUIDE.md) | [Guía técnica de configuración y operación](docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md) | [POE Windows: Básculas (COM/USB-CH340/USB-CDC) y POS-80](docs/WINDOWS_SCALE_AND_PRINTER_POE.md) |
 [Aceptación y diagnóstico en pilotos](docs/PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.md)
 
 ## Configuración, seguridad e integración

@@ -1,4 +1,5 @@
 # Configuración de pos-peripherals-agent (Agente Local POS en Rust)
+# Guía técnica completa para técnicos: docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md
 # Panel autenticado: los 35 campos no secretos son editables y requieren reinicio.
 # Tarjetas = estado activo; formulario = valores guardados. Guardar no activa cambios.
 # Claves solo manuales. Guardado reserializa TOML (no conserva comentarios).
@@ -23,7 +24,7 @@ port = 8989
 legacy_print_port = 0
 legacy_label_port = 0
 
-# Orígenes exactos del POS web autorizados para llamadas desde el navegador.
+# Orígenes exactos del POS web autorizados para llamadas desde el navegador (pesar, imprimir, gaveta).
 # Lista vacía bloquea solicitudes con Origin; no usar "*".
 # Editable desde el dashboard: un origen http(s)://sitio[:puerto], sin rutas.
 # Si se omite la clave, se cargan los sitios comerciales históricos predeterminados;
@@ -56,13 +57,16 @@ baud_rate = 9600
 
 # Formato serial: "8N1" (predeterminado) o "7E1".
 serial_format = "8N1"
-# Sondeo: "w_then_p" (predeterminado) o "w" (solo W seguido de CR/LF).
+# Sondeo: "w_then_p" (predeterminado), "w" (solo W + CR/LF) o "none" (stream continuo pasivo sin sondeo).
 poll_command = "w_then_p"
 # Opcionales: si se omiten, se conserva el comportamiento del controlador/crate.
 # dtr = false
 # rts = false
-# Tecniscale TBG-30 probada en COM1: serial_format = "7E1",
-# poll_command = "w", dtr = false, rts = false. Ver FAQ Q1.5.
+#
+# Perfiles típicos de conexión:
+# 1) USB-Serial CH340 / estándar: port = "auto", serial_format = "8N1", poll_command = "w_then_p"
+# 2) COM nativo RS-232 (ej. Tecniscale TBG-30 en COM1): port = "COM1", serial_format = "7E1", poll_command = "w", dtr = false, rts = false
+# 3) USB-CDC nativo (usbser.inf, stream continuo): port = "COM10", serial_format = "8N1", poll_command = "none", dtr = true, rts = true
 
 # Tiempo límite de espera de lectura en milisegundos
 timeout_ms = 1000
@@ -75,9 +79,9 @@ timeout_ms = 1000
 simulation_mode = false
 
 [printer]
-# Orígenes de los servidores desde los que se pueden descargar PDF para imprimir.
-# Independiente de server.cors_origins. [] conserva las descargas actuales.
-# Al llenar la lista, solo se permiten esos orígenes (sin rutas del PDF).
+# Orígenes de los servidores desde los que el agente puede descargar PDFs para imprimir.
+# Independiente de server.cors_origins (este autoriza al navegador; allowed_download_origins autoriza al servidor de PDFs).
+# [] conserva las descargas actuales; al llenar la lista, solo se permiten esos orígenes (sin rutas del PDF).
 # No omite protecciones anti-SSRF, límites de tamaño ni bloqueo de redirecciones.
 allowed_download_origins = []
 # Nombre exacto de la impresora térmica de tickets en el Sistema Operativo
@@ -155,3 +159,20 @@ pull_interval_seconds = 300
 # Habilitar receptor de eventos Push automáticos del reloj (ADMS Push)
 # Cache volatil: los marcajes se pierden al reiniciar; persistir en el ERP.
 push_enabled = true
+
+[rongta_scales]
+# Sincronización directa en red local (LAN) para Básculas Etiquetadoras Rongta RLS1100 / RLS1000
+enabled = true
+
+# Lista de direcciones IP de las básculas Rongta en la tienda (ej. ["192.168.1.201", "192.168.1.202"])
+ips = []
+
+# Puerto TCP de sincronización de la báscula Rongta RLS1100 (por defecto 4001)
+port = 4001
+
+# Tiempo de espera de conexión/escritura por báscula en milisegundos
+timeout_ms = 2500
+
+# Directorio local donde se guarda automáticamente el archivo PLU_RONGTA_LATEST.txt compatible con RLS1000
+export_dir = "plu_exports"
+

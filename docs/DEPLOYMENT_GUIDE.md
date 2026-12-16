@@ -178,6 +178,16 @@ C:\PosAgent\license.key
 ```
 
 ##### Paso 4: Ajustar Configuración en `C:\PosAgent\config.toml`
+
+> [!IMPORTANT]
+> Para el diccionario completo de parámetros de `config.toml`, reglas de formato, cuándo detener/iniciar el servicio y checklist de validación, consulte: **[Guía Técnica de Configuración y Operación](GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md)**.  
+> Para el procedimiento completo paso a paso (purga de `DriverStore` CH340 v3.9.2024.9, doble candado de Registro contra Windows Update, ahorro de energía USB, básculas `COM` RS-232 vs `USB-CH340` vs `USB-CDC usbser.inf` y destrabe de colas `POS-80`), consulte: **[POE de Básculas Seriales e Impresoras POS-80 en Windows](WINDOWS_SCALE_AND_PRINTER_POE.md)**.
+
+| Tipo de Conexión | `port` | `serial_format` | `poll_command` | `dtr` / `rts` |
+| :--- | :--- | :--- | :--- | :--- |
+| **USB-Serial CH340** | `"auto"` o `"COMx"` | `"8N1"` | `"w_then_p"` | *(omitir)* |
+| **COM Nativo RS-232 (ej. Tecniscale)** | `"COM1"` | `"7E1"` | `"w"` | `false` / `false` |
+| **USB-CDC Nativo (`usbser.inf`)** | `"COM10"` *(detectado)* | `"8N1"` | `"none"` | `true` / `true` |
 Abre `config.toml` con el Bloc de notas para verificar los periféricos:
 ```toml
 [server]

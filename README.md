@@ -60,7 +60,7 @@ success. Failed updates remain failures even if recovery succeeds. The port
 argument checks availability; it does not change saved configuration.
 Gatekeeper quarantine is not removed automatically.
 
-[Deployment and recovery guide](docs/DEPLOYMENT_GUIDE.md) |
+[Deployment and recovery guide](docs/DEPLOYMENT_GUIDE.md) | [Technical Configuration & Operation Guide](docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md) | [Windows Scale (COM/USB-CH340/USB-CDC) & POS-80 SOP](docs/WINDOWS_SCALE_AND_PRINTER_POE.md) |
 [Pilot acceptance playbook](docs/PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.md)
 
 ## Configuration, security and integration
