@@ -18,8 +18,11 @@ fecha UTC y run/intento. Verificar el `.sha256` del archivo descargado y
 `SHA256SUMS.txt` tras extraerlo. Los builds obsoletos no reemplazan el canal.
 Los tags estables `vX.Y.Z` siguen separados e inmutables.
 
-El preview anterior conserva binarios, documentos y hashes en
-`preview-archive-<release-id>`. Ante un fallo durante la promoción, el publicador
+El preview anterior conserva binarios, documentos y hashes bajo su tag original
+`preview-build-<sha>-<run>-<attempt>`. El publicador verifica el manifiesto y
+que ese tag exista, apunte al SHA anterior y no tenga otro release; si no,
+detiene la publicación para intervención manual. Los archivos históricos
+`preview-archive-<release-id>` existentes se conservan. Ante un fallo durante la promoción, el publicador
 intenta restaurar el tag y release anteriores. Si el rollback falla, CI falla
 explícitamente: no considerar el canal coherente hasta revisar el SHA del tag,
 el manifiesto y todos los activos.
@@ -171,6 +174,29 @@ Copy-Item -Recurse .\installer\tools .\tools
 ```
 *(Esto deja listos `C:\PosAgent\tools\nssm.exe` y `C:\PosAgent\tools\SumatraPDF.exe` para impresión silenciosa de tickets).*
 
+##### Paso 2.1: Controladores de Hardware en Equipos Nuevos (Especial Granja Bolívar y Cajas Nuevas con Windows)
+
+En computadoras recién formateadas o equipos nuevos con Windows 10/11, Windows Update instala automáticamente el controlador defectuoso de WCH versión `3.9.2024.9` para el chip **USB-Serial CH340** (utilizado en la mayoría de adaptadores de básculas comerciales). Esta versión bloquea el handshake y la lectura serial (`ERROR_GEN_FAILURE`), y al ser un Windows limpio, no existen versiones viejas en el almacén de controladores (`DriverStore`).
+
+Antes de arrancar el servicio en una caja nueva, ejecutar en **PowerShell como Administrador**:
+
+```powershell
+# 1. Descargar el instalador de controlador limpio y certificado (v3.4/v3.5)
+Start-BitsTransfer -Source "https://cdn.sparkfun.com/assets/learn_tutorials/8/4/4/CH341SER.EXE" -Destination "C:\PosAgent\CH341SER.EXE"
+
+# 2. Ejecutar el instalador de WCH
+& "C:\PosAgent\CH341SER.EXE"
+```
+
+En la ventana de **DriverSetup(X64)**:
+1. Hacer clic primero en **`UNINSTALL`** para purgar cualquier rastro del controlador defectuoso 2024.
+2. Hacer clic en **`INSTALL`** para instalar la versión limpia certificada.
+3. Desconectar el cable USB de la báscula, esperar 5 segundos y volverlo a conectar en un puerto USB trasero (directo a la placa base).
+4. Verificar que Windows lo reconozca en estado `OK`:
+   ```powershell
+   Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match "\(COM\d+\)" } | Select-Object Name, Status
+   ```
+
 ##### Paso 3: Colocar la Licencia Comercial (`license.key`)
 Copia el archivo `license.key` provisto para el comercio directamente en la raíz de la carpeta:
 ```text
@@ -254,6 +280,12 @@ Start-Service OmniBridgePos
    Abre [**http://127.0.0.1:8989/**](http://127.0.0.1:8989/).  
    El panel permite consultar licencia y periféricos. Verificar el servicio y realizar pruebas físicas desde el POS; abrir el panel no garantiza licencia PRO, impresión ni pesada.
 
+El panel adapta la información de impresión al sistema operativo: muestra SumatraPDF y la prueba del controlador en Windows; en macOS y Linux muestra el envío RAW mediante la cola del sistema. El estado de la cola se indica como no verificado hasta comprobarlo; use Doctor 1-Clic y una prueba física para el diagnóstico.
+
+La navegación separa resumen, dispositivos, biometría, conexiones, diagnóstico, licencia, configuración avanzada y asistente. Cada campo incluye su finalidad y un estado comparado con la última configuración cargada o guardada: editado sin guardar, guardado pendiente de reinicio o coincidente con la configuración activa. Coincidir con la configuración activa no confirma que el hardware funcione. Los cambios sin guardar se conservan al cambiar de sección, pero no al recargar la página. Guardar incluye los campos de todas las secciones y deja los cambios pendientes hasta reiniciar el agente.
+
+Doctor identifica el sistema operativo del agente y presenta las comprobaciones y recomendaciones disponibles para ese entorno. Menciona el gestor habitual (Servicios de Windows/NSSM, launchd o systemd), pero **no verifica** su estado ni el arranque automático. La lista serial puede contener puertos configurados o recordados: no confirma conexión ni permisos. Las alertas de controladores y grupos requieren verificar el equipo concreto; Doctor no cambia controladores, permisos ni servicios. Una consulta de CUPS exitosa tampoco demuestra impresión en papel.
+
 ---
 
 #### Comandos Útiles de Mantenimiento en Windows
@@ -326,10 +358,21 @@ Para terminales de punto de venta corriendo macOS:
 Ejecuta el script instalador para registrar el demonio permanente en `launchd`:
 
 ```bash
+# 0. Si instala desde código fuente, compilar binario release nativo:
+cargo build --locked --release
+
 # 1. Instalar demonio permanente launchd
 sudo bash scripts/install_macos_service.sh
 
-# 2. Verificar en el navegador
+# 2. Configurar admin_key (32-256 bytes) en /Library/Application Support/OmniBridgePOS/config.toml
+openssl rand -hex 16
+sudo vim "/Library/Application Support/OmniBridgePOS/config.toml"
+
+# 3. Reiniciar y verificar estado del servicio
+sudo launchctl kickstart -k system/com.omnibridge.pos
+bash scripts/diagnose_service.sh 8989
+
+# 4. Verificar en el navegador
 open http://127.0.0.1:8989/
 ```
 
@@ -548,6 +591,63 @@ ssh usuario@192.168.1.XXX "powershell -ExecutionPolicy Bypass -File C:\PosAgent\
 #### 5. Consideraciones de Seguridad en Redes de Tienda
 - Restringir la regla de firewall `OpenSSH-Server-In-TCP` a la subred de gestión local o interfaz VPN interna, evitando exposición a subredes públicas o de clientes.
 - Desactivar autenticación por contraseña si se utiliza exclusivamente autenticación por llave pública editando `C:\ProgramData\ssh\sshd_config` (`PasswordAuthentication no`).
+
+---
+
+### 3.6 Protocolo de Aprovisionamiento para Estaciones Nuevas con Windows (Checklist Sede Granja Bolívar)
+
+Cuando se aprovisiona una estación de caja nueva desde cero con Windows 10/11 en la sede **Granja Bolívar** (o cualquier sucursal comercial retail), seguir este checklist estandarizado:
+
+#### Checklist de Aprovisionamiento Rápido (5 Minutos):
+
+1. **Instalación de Archivos Base:**
+   * Descomprimir el paquete del agente en `C:\PosAgent\`.
+   * Verificar presencia de `license.key` y `tools\nssm.exe`.
+
+2. **Saneamiento Obligatorio del Driver USB-Serial CH340:**
+   * En Windows recién instalado, Windows Update coloca el driver `3.9.2024.9` que rompe el enlace con la báscula.
+   * Ejecutar en PowerShell:
+     ```powershell
+     Start-BitsTransfer -Source "https://cdn.sparkfun.com/assets/learn_tutorials/8/4/4/CH341SER.EXE" -Destination "C:\PosAgent\CH341SER.EXE"
+     & "C:\PosAgent\CH341SER.EXE"
+     ```
+   * En el instalador: presionar **`UNINSTALL`** ➔ luego **`INSTALL`**.
+   * Conectar el cable USB de la báscula en un puerto USB trasero.
+   * Confirmar con:
+     ```powershell
+     Get-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match "\(COM\d+\)" } | Select-Object Name, Status
+     ```
+     *(Debe figurar `USB-SERIAL CH340 (COMx)` con `Status: OK`)*.
+
+3. **Ajuste de Parámetros en `C:\PosAgent\config.toml`:**
+   * `[server] host = "127.0.0.1"`, `port = 8989`.
+   * `cors_origins`: Incluir los dominios del POS web de la sede (ej. `["https://granja.bamboo.com.ve", "http://granja.bamboo.com.ve", "http://localhost"]`).
+   * `[scale]`:
+     ```toml
+     [scale]
+     port = "auto"
+     baud_rate = 9600
+     timeout_ms = 1000
+     simulation_mode = false  # Estricto en producción para evitar pesos fantasma
+     ```
+   * `[printer] default_printer = "POS-80"`.
+
+4. **Instalación e Inicio del Servicio Windows:**
+   ```powershell
+   C:\PosAgent\tools\nssm.exe install OmniBridgePos "C:\PosAgent\pos-peripherals-agent.exe"
+   C:\PosAgent\tools\nssm.exe set OmniBridgePos AppDirectory "C:\PosAgent"
+   C:\PosAgent\tools\nssm.exe set OmniBridgePos Start SERVICE_AUTO_START
+   C:\PosAgent\tools\nssm.exe set OmniBridgePos AppRestartDelay 3000
+   Start-Service OmniBridgePos
+   ```
+
+5. **Prueba de Aceptación Física en Caja:**
+   * Colocar peso físico sobre la báscula (ej. 1 kg).
+   * Ejecutar en PowerShell:
+     ```powershell
+     Invoke-RestMethod -Uri "http://127.0.0.1:8989/peso"
+     ```
+   * **Criterio de Éxito:** La respuesta debe devolver `is_simulated: False`, el peso exacto en `peso` y la trama física en `peso_leido` (ej. `HST,GS,+   X.XXkg` o `ST,GS,...`).
 
 ---
 

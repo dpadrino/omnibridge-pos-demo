@@ -43,7 +43,7 @@ info:
     a la admisión. El límite no controla uploads/descargas ni la cola del spooler.
     Timeout HTTP o cancelación del cliente no cancela el worker ya iniciado:
     conserva el cupo y archivo temporal hasta terminar. Pesada usa un bloqueo independiente.
-  version: 1.2.0
+  version: 1.2.1
   contact:
     name: Darwin Padrino
     email: drinowar@gmail.com

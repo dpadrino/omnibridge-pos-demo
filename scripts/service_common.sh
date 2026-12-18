@@ -5,7 +5,9 @@ service_running() {
     if [ "$PLATFORM" = "linux" ]; then
         systemctl is-active --quiet omnibridge
     else
-        launchctl print system/com.omnibridge.pos 2>/dev/null | grep -Eq 'pid = [0-9]+'
+        local output
+        output=$(launchctl print system/com.omnibridge.pos 2>/dev/null) || return 1
+        grep -Eq 'pid = [0-9]+' <<< "$output"
     fi
 }
 
@@ -21,7 +23,20 @@ service_stop() {
     if [ "$PLATFORM" = "linux" ]; then
         systemctl stop omnibridge
     else
-        launchctl bootout system/com.omnibridge.pos
+        local status=0
+        launchctl bootout system/com.omnibridge.pos || status=$?
+        if [ "$status" -ne 0 ] && [ "$status" -ne 36 ]; then
+            return "$status"
+        fi
+        local attempt
+        for attempt in {1..20}; do
+            if ! service_exists; then
+                return 0
+            fi
+            sleep 0.5
+        done
+        echo "ERROR: Service did not finish unloading from launchd." >&2
+        return 1
     fi
 }
 
