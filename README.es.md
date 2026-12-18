@@ -2,7 +2,7 @@
 
 **Español** | [English](README.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.2.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Preview](https://img.shields.io/badge/Base-1.2.2_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
 
 Agente nativo de periféricos POS con API HTTP local para básculas seriales,
 impresión de tickets/etiquetas/matriz/documentos y gavetas. Este repositorio
@@ -12,7 +12,7 @@ el código Rust privado**.
 ## Descarga e identidad de compilación
 
 [Descargar el preview actual de evaluación](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-La versión base se mantiene en **1.2.0** durante este sprint de prototipo.
+La versión base se mantiene en **1.2.2** durante este sprint de evaluación.
 No se sobrescriben tags estables ni releases históricos; `preview` es un
 prerelease, no `latest`.
 
@@ -42,15 +42,20 @@ Verificar checksum y firma cuando exista. Extraer fuera del directorio instalado
 **no descomprimir sobre una instalación en ejecución**.
 
 ```powershell
-# Administrador, desde el paquete Windows extraído por separado
-.\scripts\install_windows_service.ps1 -InstallDir 'C:\PosAgent' -Port 8989
+# Administrador, desde el paquete Windows extraído por separado (o doble clic en scripts\OmniBridge_Wizard.bat)
+.\scripts\install_windows_service.ps1 -InstallDir 'C:\PosAgent' -Port 8989 -MigrateLegacy
+.\scripts\uninstall_windows_service.ps1 -InstallDir 'C:\PosAgent'   # agregar -PurgeData para purga total
+.\scripts\printer_health.bat                                        # -PurgeGhosts para colas/PnP fantasma
+.\scripts\fix_scale_driver.bat                                      # -FixCh340 para blindar driver CH340
 .\scripts\diagnose_service.ps1 -Port 8989
 ```
 
 ```sh
-# Elegir solo el instalador de la plataforma correspondiente
+# Elegir solo el instalador de la plataforma correspondiente (o usar scripts/omnibridge_wizard.sh / OmniBridge_Wizard.command)
 sudo bash scripts/install_linux_service.sh 8989
 sudo bash scripts/install_macos_service.sh 8989
+sudo bash scripts/uninstall_linux_service.sh [--purge]
+sudo bash scripts/uninstall_macos_service.sh [--purge]
 sudo bash scripts/diagnose_service.sh 8989
 ```
 
@@ -102,7 +107,9 @@ definen el alcance vigente.
 
 ## Licenciamiento
 
-Sin licencia comercial válida se aplican restricciones de evaluación; no se
-promete acceso ilimitado ni soporte implementado para cada endpoint.
-Consultar [licencia propietaria](LICENSE.txt) y
+Sin licencia comercial válida se aplican restricciones de evaluación (Modo DEMO:
+límite diario de impresiones, sesión acotada de báscula y leyenda de evaluación
+en tickets); no se promete acceso ilimitado ni soporte implementado para cada
+endpoint. Al colocar un archivo `license.key` válido se activa el plan comercial
+sin reinstalar. Consultar [licencia propietaria](LICENSE.txt) y
 [licencias de terceros](docs/THIRD_PARTY_LICENSES.md).

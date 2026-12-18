@@ -1823,6 +1823,18 @@ components:
         status:
           type: string
           example: "Normal"
+        port_name:
+          type: string
+          description: Puerto asignado en el sistema operativo (ej. USB001).
+          example: "USB001"
+        work_offline:
+          type: boolean
+          description: Indica si Windows reporta la cola como Fuera de línea (WorkOffline).
+          example: false
+        pending_deletion:
+          type: boolean
+          description: Indica si la cola está atascada en estado PendingDeletion.
+          example: false
 
     PrintersResponse:
       type: object

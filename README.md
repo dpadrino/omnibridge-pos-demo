@@ -2,7 +2,7 @@
 
 **English** | [Español](README.es.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.2.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Preview](https://img.shields.io/badge/Base-1.2.2_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
 
 Native POS peripheral agent with local HTTP interfaces for serial scales,
 receipt/label/matrix/document printing and cash drawers. This public repository
@@ -12,7 +12,7 @@ the private Rust source**.
 ## Download and build identity
 
 [Download the current evaluation preview](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-The base version stays **1.2.0** during this prototype sprint. Stable tags and
+The base version stays **1.2.2** during this evaluation sprint. Stable tags and
 historical releases are not overwritten; `preview` is a prerelease, not `latest`.
 
 Packages are compiled in the agent's GitHub Actions for:
@@ -42,15 +42,20 @@ Verify checksums and signatures when provided. Extract outside the installed
 directory: **never overwrite a running installation by unpacking over it**.
 
 ```powershell
-# Administrator, from the separately extracted Windows package
-.\scripts\install_windows_service.ps1 -InstallDir 'C:\PosAgent' -Port 8989
+# Administrator, from the separately extracted Windows package (or double-click scripts\OmniBridge_Wizard.bat)
+.\scripts\install_windows_service.ps1 -InstallDir 'C:\PosAgent' -Port 8989 -MigrateLegacy
+.\scripts\uninstall_windows_service.ps1 -InstallDir 'C:\PosAgent'   # add -PurgeData for full purge
+.\scripts\printer_health.bat                                        # -PurgeGhosts for ghost PnP/spooler queues
+.\scripts\fix_scale_driver.bat                                      # -FixCh340 for CH340 driver hardening
 .\scripts\diagnose_service.ps1 -Port 8989
 ```
 
 ```sh
-# Choose the matching platform; do not execute both installers
+# Choose the matching platform; do not execute both installers (or use scripts/omnibridge_wizard.sh / OmniBridge_Wizard.command)
 sudo bash scripts/install_linux_service.sh 8989
 sudo bash scripts/install_macos_service.sh 8989
+sudo bash scripts/uninstall_linux_service.sh [--purge]
+sudo bash scripts/uninstall_macos_service.sh [--purge]
 sudo bash scripts/diagnose_service.sh 8989
 ```
 
@@ -104,6 +109,8 @@ release notes define the preview's limits.
 ## Licensing
 
 Without a valid commercial license, the agent runs under its evaluation
-restrictions; it does not grant unlimited access or implemented support for
-every endpoint. See [proprietary license](LICENSE.txt) and
+restrictions (DEMO mode: daily print limit, bounded scale session time, and
+evaluation notice on printed tickets); it does not grant unlimited access or
+implemented support for every endpoint. Placing a valid `license.key` activates
+the commercial plan without reinstalling. See [proprietary license](LICENSE.txt) and
 [third-party licenses](docs/THIRD_PARTY_LICENSES.md).
