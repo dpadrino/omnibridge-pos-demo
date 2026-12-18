@@ -3,7 +3,7 @@
 ; Compatible con instalación gráfica (asistente) e instalación desatendida (/VERYSILENT)
 
 #define MyAppName "OmniBridge POS"
-#define MyAppVersion "1.2.1"
+#define MyAppVersion "1.2.2"
 #define MyAppPublisher "Darwin Padrino"
 #define MyAppURL "https://github.com/dpadrino/pos-peripherals-agent"
 #define MyAppExeName "pos-peripherals-agent.exe"
@@ -25,7 +25,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
 PrivilegesRequired=admin
 OutputDir=output
-OutputBaseFilename=OmniBridgePOS_Setup_v1.2.1
+OutputBaseFilename=OmniBridgePOS_Setup_v1.2.2
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
