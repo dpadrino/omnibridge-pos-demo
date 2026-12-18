@@ -15,6 +15,7 @@
    - **INICIAR o REINICIAR el servicio** después de guardar (`Start-Service OmniBridgePos`). **OmniBridge lee `config.toml` únicamente al arrancar**; ningún cambio manual aplica en caliente.
 2. **Edición desde el Dashboard local (`/admin`):**
    - El servicio está encendido, pero guardar desde el panel **reserializa el TOML (borra comentarios)** y **no activa los cambios hasta reiniciar el servicio**.
+   - «Guardar y reiniciar» solicita el reinicio solo cuando el guardado se confirma correctamente; ante un error o una cancelación, el agente sigue ejecutándose.
    - **Nunca** edites `config.toml` manualmente y desde el Dashboard al mismo tiempo.
 
 > [!CAUTION]
@@ -166,3 +167,20 @@ $headers = @{ "Origin" = "https://pos.example.com"; "Access-Control-Request-Meth
    - Si el adaptador es CH340, purgar el driver `3.9.2024.9` y aplicar el doble candado de Registro (ver [WINDOWS_SCALE_AND_PRINTER_POE.md](WINDOWS_SCALE_AND_PRINTER_POE.md)).
    - En Chrome/Edge, si el navegador bloquea `http://127.0.0.1:8989` desde HTTPS, permitir el permiso **"Acceso a red local" (Private Network Access)** en el candado de la barra de direcciones.
 5. **Evidencias para escalar a soporte:** Adjuntar salida de `GET /health`, `config.toml` (sin claves), últimas líneas de `C:\PosAgent\logs\`, `Get-PnpDevice -Class Ports` y `Get-Printer`.
+
+
+---
+
+## Base de Conocimiento en Sitio (Windows POS-80, CH340, USB-CDC y CORS)
+
+1. **Báscula USB-Serial CH340 (Solución Permanente):**
+   - **Causa raíz de regresión al reiniciar:** Windows prioriza el paquete más reciente en DriverStore (`3.9.2024.9` > `3.4.2014.8`), busca drivers en línea (`DriverSearching`) y los reinstala por Windows Update.
+   - **Resolución:** purgar paquetes 2024 con `pnputil /delete-driver <oemXX.inf> /uninstall /force`, aplicar doble candado en Registro (`ExcludeWUDriversInQualityUpdate = 1` y `SearchOrderConfig = 0`), desactivar suspensión USB (`powercfg`), instalar `CH341SER.EXE` ejecutando primero **UNINSTALL** y luego **INSTALL**, y fijar el puerto COM en `devmgmt.msc`.
+2. **Báscula USB-CDC (`usbser.inf`):**
+   - Usar perfil `8N1`, `poll_command = "none"`, `dtr = true`, `rts = true` (disponible en el Asistente como **USB-CDC (usbser.inf)**).
+3. **Impresoras POS-80 en Windows:**
+   - **Colas duplicadas `(Copy 1)` / `(Copiar 1)`:** ejecutar `scripts\printer_health.ps1 -Repair -SetDefault`.
+   - **Atascadas en `PendingDeletion` (`.SHD` bloqueados):** detener `OmniBridgePos` y `Spooler`, terminar `spoolsv`/`splwow64`/`PrintIsolationHost`, limpiar `C:\Windows\System32\spool\PRINTERS\*`, iniciar `Spooler` y ejecutar `scripts\printer_health.ps1 -CleanInstall -TestPrint`.
+   - **`"Controlador no válido"`:** reasignar `Set-Printer -Name "POS-80" -DriverName "POS-80 11.3.0.1"` y probar con `Out-Printer`.
+4. **Fallas por CORS:**
+   - Si `cors_origins` está vacío, el panel muestra una alerta titilante. Agregue el origen exacto del POS Web (esquema, dominio y puerto, sin ruta ni `*`) en **Conexiones**, guarde y reinicie.
