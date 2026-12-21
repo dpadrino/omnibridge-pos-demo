@@ -184,3 +184,7 @@ $headers = @{ "Origin" = "https://pos.example.com"; "Access-Control-Request-Meth
    - **`"Controlador no válido"`:** reasignar `Set-Printer -Name "POS-80" -DriverName "POS-80 11.3.0.1"` y probar con `Out-Printer`.
 4. **Fallas por CORS:**
    - Si `cors_origins` está vacío, el panel muestra una alerta titilante. Agregue el origen exacto del POS Web (esquema, dominio y puerto, sin ruta ni `*`) en **Conexiones**, guarde y reinicie.
+5. **Servicio Windows (NSSM) y Actualización Segura desde ZIP (`C:\PosAgent`):**
+   - **¿Qué es NSSM?** *Non-Sucking Service Manager* ejecuta `pos-peripherals-agent.exe` como servicio de Windows en segundo plano (`SERVICE_AUTO_START`), sin consola visible y con reinicio automático a los 3 s.
+   - **Cómo actualizar descargando un nuevo ZIP:** descomprima el ZIP, ejecute `scripts\OmniBridge_Wizard.bat` como Administrador y seleccione **1. Instalar / Actualizar Servicio** (o ejecute `.\scripts\install_windows_service.ps1 -InstallDir "C:\PosAgent" -Port 8989 -MigrateLegacy`).
+   - **Resguardo automático:** el actualizador detecta la carpeta activa (`C:\PosAgent`), respalda `pos-peripherals-agent.exe`, `config.toml`, `license.key` y herramientas en `install-backup-<guid>`, **nunca sobrescribe** `config.toml`, `license.key` ni `.master_key`, sincroniza `scripts\` e informa si debe configurar parámetros iniciales en `http://127.0.0.1:8989/#setup-wizard-box`.

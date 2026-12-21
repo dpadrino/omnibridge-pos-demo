@@ -58,7 +58,7 @@ servers:
   - url: http://127.0.0.1:8002
     description: Servidor Local Secundario (Retrocompatibilidad Tickets POS-80)
   - url: http://127.0.0.1:8003
-    description: Servidor Local Secundario (Retrocompatibilidad Etiquetas TSPL / Cloud POS)
+    description: Servidor Local Secundario opt-in (Retrocompatibilidad Etiquetas TSPL; requiere legacy_label_port = 8003)
 
 security:
   - {}
@@ -256,6 +256,21 @@ paths:
       responses:
         '200':
           description: Sesión revocada y cookie eliminada con Max-Age=0.
+        '401':
+          $ref: '#/components/responses/AdminUnauthorized'
+        '403':
+          $ref: '#/components/responses/AdminForbidden'
+  /api/v1/admin/openapi.yaml:
+    get:
+      summary: Descargar contrato OpenAPI 3.0 embebido (solo administrador)
+      security: *adminSecurity
+      responses:
+        '200':
+          description: Especificación OpenAPI en formato YAML.
+          content:
+            application/yaml:
+              schema:
+                type: string
         '401':
           $ref: '#/components/responses/AdminUnauthorized'
         '403':
@@ -851,10 +866,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LabelPrintResponse'
+        '422':
+          $ref: '#/components/responses/InvalidLabelPrinter'
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
     get:
@@ -891,10 +908,12 @@ paths:
       responses:
         '200':
           $ref: '#/paths/~1print-label/post/responses/200'
+        '422':
+          $ref: '#/components/responses/InvalidLabelPrinter'
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
 
@@ -1399,6 +1418,27 @@ components:
         text/plain:
           schema:
             type: string
+    PrinterUnavailableOrBusy:
+      description: Impresora no disponible / offline / sin papel / error de spooler (PRINTER_*) o capacidad de 4 workers agotada.
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: '#/components/schemas/HardwareErrorResponse'
+              - type: object
+                required: [status, message]
+                properties:
+                  status:
+                    type: string
+                    enum: [error]
+                  message:
+                    type: string
+    InvalidLabelPrinter:
+      description: Cola destino incompatible para TSPL (virtual, POS, láser o matriz) o no encontrada en el spooler.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/HardwareErrorResponse'
     DispatchBusy:
       description: Capacidad de 4 workers agotada. Este despacho no fue enviado ni encolado; sin reintento automático.
       content:
@@ -1481,6 +1521,24 @@ components:
               message:
                 type: string
   schemas:
+    HardwareErrorResponse:
+      type: object
+      required: [ok, status, error_code, printer_used, message]
+      properties:
+        ok:
+          type: boolean
+          enum: [false]
+        status:
+          type: string
+          enum: [error]
+        error_code:
+          type: string
+          example: "PRINTER_OFFLINE"
+        printer_used:
+          type: string
+          example: "POS-80"
+        message:
+          type: string
     ErrorResponse:
       type: object
       required: [status, message]
@@ -1682,6 +1740,7 @@ components:
       properties:
         status:
           type: string
+          enum: [ok, queued_warning, queued_unverified]
           example: "ok"
         message:
           type: string
@@ -1690,6 +1749,13 @@ components:
           type: string
           nullable: true
           example: "POS-80"
+        spooler_jobs_pending:
+          type: integer
+          nullable: true
+          example: 0
+        warning:
+          type: string
+          nullable: true
 
     DrawerResponse:
       type: object
@@ -1700,6 +1766,7 @@ components:
           example: true
         status:
           type: string
+          enum: [ok, queued_warning, queued_unverified]
           example: "ok"
         message:
           type: string
@@ -1708,6 +1775,13 @@ components:
           type: string
           nullable: true
           example: "POS-80"
+        spooler_jobs_pending:
+          type: integer
+          nullable: true
+          example: 0
+        warning:
+          type: string
+          nullable: true
         is_simulated:
           type: boolean
           description: true indica simulación, no apertura física.
@@ -1736,6 +1810,9 @@ components:
         ok:
           type: boolean
           example: true
+        status:
+          type: string
+          example: "ok"
         mode:
           type: string
           description: Mecanismo de despacho empleado (DirectUSB, Spooler, UnixRaw o simulation).
@@ -1745,7 +1822,16 @@ components:
           example: "Etiqueta TSPL enviada exitosamente a la impresora '3nStar 4B-2054L'."
         detected_printer:
           type: string
+        printer_used:
+          type: string
           example: "3nStar 4B-2054L"
+        spooler_jobs_pending:
+          type: integer
+          nullable: true
+          example: 0
+        warning:
+          type: string
+          nullable: true
 
     MatrixPrintRequest:
       type: object
@@ -1779,6 +1865,9 @@ components:
         ok:
           type: boolean
           example: true
+        status:
+          type: string
+          example: "ok"
         mode:
           type: string
           description: Mecanismo de despacho empleado (Winspool-RAW o CUPS-RAW).
@@ -1787,6 +1876,8 @@ components:
           type: string
           example: "Impresión de forma continua enviada exitosamente a 'Generic / Text Only'."
         detected_printer:
+          type: string
+        printer_used:
           type: string
           example: "Generic / Text Only"
 
@@ -1886,24 +1977,47 @@ components:
         system_default:
           type: string
           nullable: true
+        detected_printer:
+          type: string
+          nullable: true
           example: "POS-80C (Copy 1)"
         printers_detected:
           type: integer
           example: 2
         spooler_ready:
           type: boolean
+          description: true solo cuando hay impresoras detectadas, la cola de tickets está lista y su sondeo no falló.
           example: true
+        is_ready:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum: [ready, degraded, offline, paused, paper_out, paper_jam, door_open, user_intervention, not_available, invalid_port, not_found, unknown, error]
+          example: "ready"
+        pending_jobs:
+          type: integer
+          example: 0
 
     LabelPrinterHealthInfo:
       type: object
       properties:
         configured_default:
           type: string
-          example: "3nStar 4B-2054L"
+          example: "auto"
         detected_printer:
           type: string
           nullable: true
-          example: "3nStar 4B-2054L"
+        is_ready:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum: [ready, degraded, offline, paused, paper_out, paper_jam, door_open, user_intervention, not_available, invalid_port, not_found, unknown, error]
+          example: "ready"
+        pending_jobs:
+          type: integer
+          example: 0
 
     MatrixPrinterHealthInfo:
       type: object
@@ -1912,6 +2026,8 @@ components:
           type: string
           example: "Generic / Text Only"
         detected_printer:
+          type: string
+        printer_used:
           type: string
           nullable: true
           example: "Generic / Text Only"
@@ -1924,6 +2040,8 @@ components:
           example: "auto"
         detected_printer:
           type: string
+        printer_used:
+          type: string
           nullable: true
           example: "HP LaserJet Pro MFP M428fdw"
 
@@ -1932,6 +2050,7 @@ components:
       properties:
         status:
           type: string
+          enum: [ok, degraded]
           example: "ok"
         service:
           type: string
@@ -1939,6 +2058,17 @@ components:
         version:
           type: string
           example: "0.1.0"
+        author:
+          type: string
+        license:
+          type: string
+        release_date:
+          type: string
+        scale_status:
+          type: string
+          enum: [connected, disconnected, simulated]
+        printer_status:
+          type: string
         scale:
           $ref: '#/components/schemas/ScaleHealthInfo'
         printer:

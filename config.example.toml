@@ -88,9 +88,9 @@ allowed_download_origins = []
 # Ejemplos en Windows: "POS-80", "Xprinter XP-58", "Generic / Text Only"
 default_printer = "POS-80"
 
-# Nombre exacto de la impresora térmica de etiquetas TSPL/ZPL en el Sistema Operativo
-# Ejemplos: "3nStar 4B-2054L", "4BARCODE 4B-2054L", "Xprinter XP-365B", "Zebra GK420t"
-default_label_printer = "3nStar 4B-2054L"
+# Nombre exacto o "auto" de la impresora térmica de etiquetas TSPL/ZPL en el Sistema Operativo
+# Ejemplos: "auto", "3nStar 4B-2054L", "4BARCODE 4B-2054L", "Xprinter XP-365B", "Zebra GK420t"
+default_label_printer = "auto"
 
 # Nombre exacto de la impresora de matriz de punto (forma continua) en el Sistema Operativo
 # Ejemplos: "EPSON LX-350 ESC/P", "EPSON LX-300+", "FX-890", "OKI ML320", "Generic / Text Only"
@@ -130,6 +130,10 @@ max_download_size_mb = 10
 allow_private_network_downloads = false
 # Tiempo límite de espera para impresión y procesos externos en segundos
 print_timeout_sec = 30
+# Verificación pre-flight antes de encolar (rechaza Offline/Paused/PaperOut/Error/puerto FILE: con HTTP 503)
+verify_printer_ready = true
+# Espera post-flight en ms (400-1000 ms) para comprobar drenado del spooler o trabajos retenidos/en error
+post_flight_delay_ms = 600
 
 [biometric]
 # Habilitar integración de hardware biométrico externo (captahuellas USB o relojes checadores de pared)
