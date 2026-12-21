@@ -84,9 +84,9 @@ simulation_mode = false
 # [] conserva las descargas actuales; al llenar la lista, solo se permiten esos orígenes (sin rutas del PDF).
 # No omite protecciones anti-SSRF, límites de tamaño ni bloqueo de redirecciones.
 allowed_download_origins = []
-# Nombre exacto de la impresora térmica de tickets en el Sistema Operativo
-# Ejemplos en Windows: "POS-80", "Xprinter XP-58", "Generic / Text Only"
-default_printer = "POS-80"
+# Nombre exacto o "auto" de la impresora térmica de tickets en el Sistema Operativo
+# Ejemplos en Windows: "auto", "POS-80", "Xprinter XP-58", "Generic / Text Only"
+default_printer = "auto"
 
 # Nombre exacto o "auto" de la impresora térmica de etiquetas TSPL/ZPL en el Sistema Operativo
 # Ejemplos: "auto", "3nStar 4B-2054L", "4BARCODE 4B-2054L", "Xprinter XP-365B", "Zebra GK420t"

@@ -2051,8 +2051,6 @@ components:
           example: "Generic / Text Only"
         detected_printer:
           type: string
-        printer_used:
-          type: string
           nullable: true
           example: "Generic / Text Only"
 
@@ -2063,8 +2061,6 @@ components:
           type: string
           example: "auto"
         detected_printer:
-          type: string
-        printer_used:
           type: string
           nullable: true
           example: "HP LaserJet Pro MFP M428fdw"
@@ -2108,15 +2104,19 @@ components:
           example: "COM3"
         default_printer:
           type: string
+          nullable: true
           example: "POS-80C (Copy 1)"
         default_label_printer:
           type: string
+          nullable: true
           example: "3nStar 4B-2054L"
         default_matrix_printer:
           type: string
+          nullable: true
           example: "Generic / Text Only"
         default_document_printer:
           type: string
+          nullable: true
           example: "HP LaserJet Pro MFP M428fdw"
         simulation_mode:
           type: boolean
