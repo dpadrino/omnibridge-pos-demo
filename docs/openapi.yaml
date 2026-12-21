@@ -451,7 +451,7 @@ paths:
         '400':
           $ref: '#/components/responses/InvalidPrintRequest'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
         '500':
@@ -743,7 +743,7 @@ paths:
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
 
@@ -784,7 +784,7 @@ paths:
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
   /gaveta:
@@ -838,7 +838,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PrintResponse'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
 
   /impresora/url:
     $ref: '#/paths/~1print~1url'
@@ -943,7 +943,7 @@ paths:
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
     get:
@@ -968,7 +968,7 @@ paths:
         '500':
           $ref: '#/components/responses/RawDispatchFailure'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
         '504':
           $ref: '#/components/responses/RawDispatchTimeout'
 
@@ -1009,7 +1009,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PrintResponse'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
     get:
       summary: Consultar Estado e Impresora Láser / Documentos Detectada
       tags:
@@ -1064,7 +1064,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PrintResponse'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
 
   /impresora/documento:
     $ref: '#/paths/~1api~1v1~1print~1document'
@@ -1121,7 +1121,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PrintResponse'
         '503':
-          $ref: '#/components/responses/DispatchBusy'
+          $ref: '#/components/responses/PrinterUnavailableOrBusy'
 
   /impresoras/limpiar:
     $ref: '#/paths/~1printers~1cleanup'
@@ -1756,6 +1756,10 @@ components:
         warning:
           type: string
           nullable: true
+        physical_confirmation:
+          type: boolean
+          enum: [false]
+          description: false porque ni el spooler ni la interfaz RJ11 confirman físicamente la salida de papel o apertura de gaveta.
 
     DrawerResponse:
       type: object
@@ -1782,6 +1786,10 @@ components:
         warning:
           type: string
           nullable: true
+        physical_confirmation:
+          type: boolean
+          enum: [false]
+          description: false porque ni el spooler ni la interfaz RJ11 confirman físicamente la salida de papel o apertura de gaveta.
         is_simulated:
           type: boolean
           description: true indica simulación, no apertura física.
@@ -1832,6 +1840,10 @@ components:
         warning:
           type: string
           nullable: true
+        physical_confirmation:
+          type: boolean
+          enum: [false]
+          description: false porque ni el spooler ni la interfaz RJ11 confirman físicamente la salida de papel o apertura de gaveta.
 
     MatrixPrintRequest:
       type: object
@@ -1967,6 +1979,18 @@ components:
         simulation_mode:
           type: boolean
           example: false
+        capabilities:
+          type: object
+          properties:
+            printer_verification:
+              type: boolean
+              example: true
+            tspl_guard:
+              type: boolean
+              example: true
+            physical_confirmation:
+              type: boolean
+              example: false
 
     PrinterHealthInfo:
       type: object
@@ -2097,3 +2121,15 @@ components:
         simulation_mode:
           type: boolean
           example: false
+        capabilities:
+          type: object
+          properties:
+            printer_verification:
+              type: boolean
+              example: true
+            tspl_guard:
+              type: boolean
+              example: true
+            physical_confirmation:
+              type: boolean
+              example: false
