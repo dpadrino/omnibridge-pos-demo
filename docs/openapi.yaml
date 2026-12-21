@@ -1539,6 +1539,7 @@ components:
           example: "PRINTER_OFFLINE"
         printer_used:
           type: string
+          nullable: true
           example: "POS-80"
         message:
           type: string
@@ -1950,6 +1951,7 @@ components:
           example: "success"
         default:
           type: string
+          nullable: true
           example: "POS-80"
         printers:
           type: array
