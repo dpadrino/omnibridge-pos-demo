@@ -1,3 +1,16 @@
+# Pilot Deployment and On-Site Diagnostics Playbook
+
+**English** | [Español](PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.es.md)
+
+## OmniBridge POS™ — Operational Guide for Field and Support Technicians
+
+- **Objective:** Guide station installation and diagnostics, recording version, platform, peripherals, and results. Resolution time and compatibility depend on the environment; this guide does not guarantee them.
+- **Audience:** On-site support technicians, POS integrators, and store administrators.
+
+> For the complete Spanish version, see [PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.es.md](PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.es.md).
+
+---
+
 # Playbook de Despliegue en Pilotos y Diagnóstico en Sitio
 ## OmniBridge POS™ — Guía Operativa para Técnicos de Soporte y Campo
 

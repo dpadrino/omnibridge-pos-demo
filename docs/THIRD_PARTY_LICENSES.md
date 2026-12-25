@@ -1,3 +1,19 @@
+# Third-Party Licenses Inventory & Statement
+
+**English** | [Español](THIRD_PARTY_LICENSES.es.md)
+
+## OmniBridge POS™ — Local Rust Peripherals Microservice
+
+- **Product:** OmniBridge POS™
+- **Primary Software License:** Commercial Proprietary ([`LICENSE.txt`](../LICENSE.txt))
+- **Author & Rights Holder:** Darwin Padrino `<drinowar@gmail.com>`
+
+OmniBridge POS™ is a commercial proprietary software product. Compiled binaries and proprietary source code are governed by the End-User License Agreement (EULA). This document is a technical inventory of dependencies and redistributed components; **it does not constitute legal advice**.
+
+> For the complete Spanish version, see [THIRD_PARTY_LICENSES.es.md](THIRD_PARTY_LICENSES.es.md).
+
+---
+
 # Inventario y Declaración de Licencias de Terceros
 ## OmniBridge POS™ — Microservicio Local de Periféricos en Rust
 

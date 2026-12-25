@@ -1,3 +1,13 @@
+# Third-Party Source References
+
+**English** | [Español](THIRD_PARTY_SOURCES.es.md)
+
+This manifest identifies the upstream source versions associated with redistributed utilities. Source ZIPs are not bundled in the installer or packages; URLs and SHA-256 checksums are published to locate and verify references. This document is not legal advice.
+
+> For the complete Spanish version, see [THIRD_PARTY_SOURCES.es.md](THIRD_PARTY_SOURCES.es.md).
+
+---
+
 # Referencias de Fuentes de Terceros
 
 Este manifiesto identifica las versiones fuente asociadas a utilidades redistribuidas. Los ZIP fuente no se incluyen en el instalador ni en los paquetes; se publican URLs y SHA-256 para localizar y verificar las referencias. Este documento no es asesoría ni certificación legal.

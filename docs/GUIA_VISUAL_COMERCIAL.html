@@ -8,11 +8,11 @@
 =============================================================================================
 -->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmniBridge POS™ — Guía Visual Interactiva & Demostración de Hardware</title>
+  <title>OmniBridge POS™ — Interactive Visual Guide & Hardware Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -345,19 +345,19 @@
 
   <div class="container">
     <header>
-      <div class="badge-top">⚡ Solución Definitiva en Rust • Sin Diálogos Ctrl+P</div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px;"><select id="demo-lang-select" aria-label="Language" onchange="setDemoLang(this.value)" style="background:#111827;color:#F8FAFC;border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:6px 14px;font-size:0.85rem;font-weight:600;cursor:pointer;"><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="pt">🇧🇷 Português</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="it">🇮🇹 Italiano</option><option value="zh">🇨🇳 中文</option></select></div>
+      <div class="badge-top" data-i18n="badge_top">⚡ Definitive Rust Solution • No Ctrl+P Dialogs</div>
       <h1>OmniBridge POS™</h1>
       <p class="tagline">
-        Conecta cualquier aplicación POS Web o Cloud (React, Vue, Laravel, Odoo, WooCommerce) 
-        con periféricos físicos de caja en milisegundos mediante llamadas HTTP locales.
+        <span data-i18n="tagline">Connect any Web or Cloud POS application (React, Vue, Laravel, Odoo, WooCommerce) to physical checkout peripherals in milliseconds via local HTTP calls.</span>
       </p>
 
       <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
         <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" class="btn btn-primary" style="width: auto; padding: 14px 28px;">
-          📦 Descargar DEMO (v1.2.0)
+          <span data-i18n="cta_download">📦 Download DEMO (v1.3.0)</span>
         </a>
         <a href="#installation-section" class="btn" style="width: auto; padding: 14px 28px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #F1F5F9;">
-          🛠️ Guía de Instalación (Win / Linux / Mac)
+          <span data-i18n="cta_install">🛠️ Installation Guide (Win / Linux / Mac)</span>
         </a>
         <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20vi%20la%20guia%20visual%20de%20OmniBridge%20POS%20y%20quiero%20cotizar" target="_blank" class="btn btn-accent" style="width: auto; padding: 14px 28px;">
           💬 WhatsApp (+58 412-6165227)
@@ -366,65 +366,65 @@
     </header>
 
     <!-- SECTION: PROMO VIDEO EMBED -->
-    <div id="video-section" class="section-title">Video Demostrativo: Impresión Silenciosa y Básculas en Acción (44 seg)</div>
+    <div id="video-section" class="section-title" data-i18n="video_title">Demo Video: Silent Printing &amp; Scales in Action (44 sec)</div>
     <div class="card" style="margin-bottom: 48px; text-align: center;">
-      <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">
-        Mira cómo OmniBridge POS elimina de raíz la ventana emergente de Chrome y conecta balanzas y tiqueteras al instante:
+      <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;" data-i18n="video_subtitle">
+        See how OmniBridge POS eliminates Chrome's print dialog at the root and connects scales and receipt printers instantly:
       </p>
       <div style="max-width: 960px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.6); border: 2px solid #1E293B; background: #000;">
         <video controls width="100%" poster="upwork_portfolio_thumbnail.png" style="display: block; width: 100%; max-height: 540px; object-fit: contain;">
           <source src="OmniBridge_POS_Promo_Video.mp4" type="video/mp4">
-          Tu navegador no soporta reproducción directa de video HTML5.
+          <span data-i18n="video_fallback">Your browser does not support direct HTML5 video playback.</span>
         </video>
       </div>
     </div>
 
     <!-- SECTION: THE COMPARISON -->
-    <div class="section-title">El Problema de los Navegadores vs. La Solución OmniBridge POS</div>
+    <div class="section-title" data-i18n="cmp_title">The Browser Problem vs. The OmniBridge POS Solution</div>
     <div class="playground-grid">
       <!-- Old Way -->
       <div class="card">
-        <div class="card-badge badge-bad">❌ ANTES (Sin Agente)</div>
-        <h3 style="margin-bottom: 12px; color: #F87171;">La Pesadilla de la Caja Registradora</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">
-          Al pulsar "Cobrar" en un POS web, Chrome abre su ventana de diálogo forzosa. El cajero pierde de 5 a 10 segundos por cliente confirmando la impresora y la balanza no puede ser leída:
+        <div class="card-badge badge-bad" data-i18n="cmp_old_badge">❌ BEFORE (No Agent)</div>
+        <h3 style="margin-bottom: 12px; color: #F87171;" data-i18n="cmp_old_heading">The Checkout Counter Nightmare</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="cmp_old_desc">
+          When clicking "Pay" in a web POS, Chrome forces its print dialog. The cashier loses 5 to 10 seconds per customer confirming the printer and the scale cannot be read:
         </p>
 
         <div class="chrome-popup pulse-danger">
           <div class="chrome-header">
-            <span>🖨️ Imprimir — Google Chrome</span>
+            <span data-i18n="cmp_chrome_title">🖨️ Print — Google Chrome</span>
             <span style="cursor: pointer; color: #9CA3AF;">✕</span>
           </div>
           <div class="chrome-body">
-            <p><strong>Destino:</strong> EPSON TM-T20III</p>
-            <p><strong>Páginas:</strong> Todo (1 página)</p>
-            <p style="color: #DC2626; margin-top: 8px;">⚠️ Esperando clic manual del cajero en "Imprimir"...</p>
+            <p data-i18n-html="cmp_chrome_dest"><strong>Destination:</strong> EPSON TM-T20III</p>
+            <p data-i18n-html="cmp_chrome_pages"><strong>Pages:</strong> All (1 page)</p>
+            <p style="color: #DC2626; margin-top: 8px;" data-i18n="cmp_chrome_wait">⚠️ Waiting for manual cashier click on "Print"...</p>
           </div>
         </div>
-        <p style="font-size: 0.85rem; color: #EF4444; font-weight: 600;">
-          📉 Resultado: Colas lentas, quejas de clientes y errores al teclear el peso manual.
+        <p style="font-size: 0.85rem; color: #EF4444; font-weight: 600;" data-i18n="cmp_old_result">
+          📉 Result: Slow queues, customer complaints, and manual weight typing errors.
         </p>
       </div>
 
       <!-- New Way -->
       <div class="card" style="border-color: rgba(16, 185, 129, 0.4);">
-        <div class="card-badge badge-good">✅ AHORA (OmniBridge POS)</div>
-        <h3 style="margin-bottom: 12px; color: #34D399;">Impresión Silenciosa Instantánea (< 15ms)</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">
-          El sistema web envía un <code>POST /ticket</code> local. El agente en Rust despacha directamente al Spooler de Windows/Linux/macOS sin abrir ninguna ventana emergente:
+        <div class="card-badge badge-good" data-i18n="cmp_new_badge">✅ NOW (OmniBridge POS)</div>
+        <h3 style="margin-bottom: 12px; color: #34D399;" data-i18n="cmp_new_heading">Instant Silent Printing (&lt; 15ms)</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);" data-i18n-html="cmp_new_desc">
+          The web app sends a local <code>POST /ticket</code>. The Rust agent dispatches directly to the Windows/Linux/macOS spooler without opening any popup window:
         </p>
 
         <div class="receipt-paper" id="demoReceipt">
-          <div style="text-align: center; font-weight: 800; font-size: 1.05rem;">SUPERMERCADO LA GRANJA</div>
-          <div style="text-align: center; font-size: 0.75rem; color: #64748B;">CAJA #01 • TICKET #10842</div>
-          <div class="watermark-demo">*** MODO DEMO - OMNIBRIDGE POS ***</div>
+          <div style="text-align: center; font-weight: 800; font-size: 1.05rem;">LA GRANJA SUPERMARKET</div>
+          <div style="text-align: center; font-size: 0.75rem; color: #64748B;">POS #01 • RECEIPT #10842</div>
+          <div class="watermark-demo" data-i18n="receipt_watermark">*** DEMO MODE - OMNIBRIDGE POS ***</div>
           <hr style="border: none; border-top: 1px dashed #CBD5E1; margin: 8px 0;">
           <div style="display: flex; justify-content: space-between;">
-            <span>1.250 kg Queso Llanero</span>
+            <span>1.250 kg Fresh Cheese</span>
             <span>$7.50</span>
           </div>
           <div style="display: flex; justify-content: space-between;">
-            <span>1x Refresco 2L</span>
+            <span>1x Soda 2L</span>
             <span>$2.50</span>
           </div>
           <hr style="border: none; border-top: 1px dashed #CBD5E1; margin: 8px 0;">
@@ -432,100 +432,100 @@
             <span>TOTAL:</span>
             <span>$10.00</span>
           </div>
-          <div style="text-align: center; margin-top: 10px; font-size: 0.7rem; color: #64748B;">
-            ¡GRACIAS POR SU COMPRA!
+          <div style="text-align: center; margin-top: 10px; font-size: 0.7rem; color: #64748B;" data-i18n="receipt_thanks">
+            THANK YOU FOR YOUR PURCHASE!
           </div>
         </div>
 
-        <button class="btn btn-primary" onclick="simulateSilentPrint()">
-          ⚡ Simular Impresión Silenciosa en Vivo
+        <button class="btn btn-primary" onclick="simulateSilentPrint()" data-i18n="btn_sim_print">
+          ⚡ Simulate Live Silent Print
         </button>
       </div>
     </div>
 
     <!-- SECTION: SCALE SIMULATION & HARDWARE DISPATCH -->
-    <div class="section-title">Balanza Electrónica RS232 & Apertura de Gaveta</div>
+    <div class="section-title" data-i18n="sim_title">RS232 Electronic Scale &amp; Cash Drawer Kick</div>
     <div class="playground-grid">
       <!-- Scale Box -->
       <div class="card">
-        <h3 style="margin-bottom: 8px;">Captura de Peso en Tiempo Real</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
-          Ruta: <code>GET http://127.0.0.1:8989/peso</code> — Consulta directa al puerto COM.
+        <h3 style="margin-bottom: 8px;" data-i18n="scale_heading">Real-Time Weight Capture</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;" data-i18n-html="scale_desc">
+          Route: <code>GET http://127.0.0.1:8989/peso</code> — Direct COM port query.
         </p>
 
         <div class="scale-box">
-          <div style="font-size: 0.8rem; color: #64748B; letter-spacing: 0.1em;">LECTURA DIGITAL DE BALANZA</div>
+          <div style="font-size: 0.8rem; color: #64748B; letter-spacing: 0.1em;" data-i18n="scale_label">DIGITAL SCALE READING</div>
           <div class="weight-display" id="weightVal">1.250 <span class="weight-unit">KG</span></div>
-          <div style="display: inline-block; padding: 4px 12px; background: rgba(16, 185, 129, 0.2); color: #34D399; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">
-            ● PESO ESTABLE (OK)
+          <div style="display: inline-block; padding: 4px 12px; background: rgba(16, 185, 129, 0.2); color: #34D399; border-radius: 999px; font-size: 0.8rem; font-weight: 700;" data-i18n="scale_stable">
+            ● STABLE WEIGHT (OK)
           </div>
         </div>
 
         <div style="display: flex; gap: 10px;">
-          <button class="btn btn-primary" onclick="changeWeight(0.450)">Pesar 0.450 kg</button>
-          <button class="btn btn-primary" onclick="changeWeight(2.380)">Pesar 2.380 kg</button>
-          <button class="btn btn-primary" onclick="changeWeight(0.000)">Tarar (0 kg)</button>
+          <button class="btn btn-primary" onclick="changeWeight(0.450)" data-i18n="btn_w1">Weigh 0.450 kg</button>
+          <button class="btn btn-primary" onclick="changeWeight(2.380)" data-i18n="btn_w2">Weigh 2.380 kg</button>
+          <button class="btn btn-primary" onclick="changeWeight(0.000)" data-i18n="btn_w3">Tare (0 kg)</button>
         </div>
       </div>
 
       <!-- Drawer Box -->
       <div class="card">
-        <h3 style="margin-bottom: 8px;">Disparo de Gaveta de Dinero (RJ11)</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
-          Ruta: <code>POST http://127.0.0.1:8989/drawer</code> — Pulso eléctrico Pin 2 y 5.
+        <h3 style="margin-bottom: 8px;" data-i18n="drawer_heading">Cash Drawer Kick (RJ11)</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;" data-i18n-html="drawer_desc">
+          Route: <code>POST http://127.0.0.1:8989/drawer</code> — Pin 2 &amp; 5 electrical pulse.
         </p>
 
         <div style="background: #0F172A; border: 2px solid #1E293B; border-radius: 16px; padding: 36px 20px; text-align: center; margin: 20px 0;">
           <div id="drawerIcon" style="font-size: 3.5rem; transition: transform 0.3s ease;">🔒</div>
-          <div id="drawerStatus" style="font-weight: 700; margin-top: 10px; color: #94A3B8;">Gaveta Cerrada</div>
+          <div id="drawerStatus" style="font-weight: 700; margin-top: 10px; color: #94A3B8;" data-i18n="drawer_closed">Drawer Closed</div>
         </div>
 
-        <button class="btn btn-accent" onclick="triggerDrawer()">
-          ⚡ Disparar Pulso Eléctrico de Apertura
+        <button class="btn btn-accent" onclick="triggerDrawer()" data-i18n="btn_drawer">
+          ⚡ Trigger Opening Electrical Pulse
         </button>
       </div>
     </div>
 
     <!-- SECTION: DASHBOARD PREVIEW -->
-    <div class="section-title">Nuevo Asistente Visual y Activador de Licencias en el Host</div>
+    <div class="section-title" data-i18n="dash_title">Visual Setup Wizard &amp; Host License Activator</div>
     <div class="card" style="margin-bottom: 60px;">
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;">
         <div>
-          <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Configura tu equipo sin tocar código</h3>
-          <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.95rem;">
-            OmniBridge POS incluye un Asistente Visual accesible desde el navegador en <code>http://127.0.0.1:8989/</code>:
+          <h3 style="font-size: 1.5rem; margin-bottom: 12px;" data-i18n="dash_heading">Configure your station without touching code</h3>
+          <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.95rem;" data-i18n-html="dash_desc">
+            OmniBridge POS includes a Visual Wizard accessible from your browser at <code>http://127.0.0.1:8989/</code>:
           </p>
           <ul style="list-style: none; margin-bottom: 24px; color: #CBD5E1; font-size: 0.9rem;">
-            <li style="padding: 6px 0;">🔍 <strong>Auto-detección inteligente:</strong> Lista en vivo de puertos COM seriales y nombres exactos de impresoras del sistema operativo.</li>
-            <li style="padding: 6px 0;">💾 <strong>Guardado en caliente:</strong> Actualiza y persiste el archivo <code>config.toml</code> sin reiniciar el servicio.</li>
-            <li style="padding: 6px 0;">🔐 <strong>In-App License Manager:</strong> Indicador de vigencia en tiempo real y activación en 1 clic cargando el archivo <code>.key</code>.</li>
-            <li style="padding: 6px 0;">🛡️ <strong>Verificación 100% Offline:</strong> Firma digital Ed25519 sin requerir conexión a internet en caja.</li>
+            <li style="padding: 6px 0;" data-i18n-html="dash_li1">🔍 <strong>Smart Auto-Detection:</strong> Live list of serial COM ports and exact OS printer names.</li>
+            <li style="padding: 6px 0;" data-i18n-html="dash_li2">💾 <strong>Atomic Persistence:</strong> Safely updates <code>config.toml</code> with automatic backup.</li>
+            <li style="padding: 6px 0;" data-i18n-html="dash_li3">🔐 <strong>In-App License Manager:</strong> Real-time validity indicator and 1-click <code>.key</code> file activation.</li>
+            <li style="padding: 6px 0;" data-i18n-html="dash_li4">🛡️ <strong>100% Offline Verification:</strong> Ed25519 digital signature with no internet required at checkout.</li>
           </ul>
-          <a href="http://127.0.0.1:8989/" target="_blank" class="btn btn-primary" style="width: auto;">
-            Abrir Asistente Web en tu Host Local (:8989)
+          <a href="http://127.0.0.1:8989/" target="_blank" class="btn btn-primary" style="width: auto;" data-i18n="dash_cta">
+            Open Web Wizard on Local Host (:8989)
           </a>
         </div>
 
         <div style="background: #020617; border: 1px solid #1E293B; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
           <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1E293B; padding-bottom: 10px; margin-bottom: 14px;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: #38BDF8;">PANEL DE CONTROL — OMNIBRIDGE POS</span>
-            <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 2px 8px; border-radius: 4px;">Activo :8989</span>
+            <span style="font-size: 0.8rem; font-weight: 700; color: #38BDF8;" data-i18n="mock_title">CONTROL PANEL — OMNIBRIDGE POS</span>
+            <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 2px 8px; border-radius: 4px;" data-i18n="mock_active">Active :8989</span>
           </div>
           <div style="font-size: 0.85rem; color: #CBD5E1; display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between;">
-              <span style="color: #64748B;">Impresora de Tickets:</span>
-              <span style="font-family: var(--font-mono); color: #F1F5F9;">EPSON TM-T20III (Detectada)</span>
+              <span style="color: #64748B;" data-i18n="mock_printer_lbl">Receipt Printer:</span>
+              <span style="font-family: var(--font-mono); color: #F1F5F9;" data-i18n="mock_printer_val">EPSON TM-T20III (Detected)</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="color: #64748B;">Puerto Báscula:</span>
-              <span style="font-family: var(--font-mono); color: #38BDF8;">COM3 / auto (Activo)</span>
+              <span style="color: #64748B;" data-i18n="mock_scale_lbl">Scale Port:</span>
+              <span style="font-family: var(--font-mono); color: #38BDF8;" data-i18n="mock_scale_val">COM3 / auto (Active)</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="color: #64748B;">Estado de Licencia:</span>
-              <span style="font-family: var(--font-mono); color: #F59E0B;">Modo DEMO (Cortesía Diaria)</span>
+              <span style="color: #64748B;" data-i18n="mock_lic_lbl">License Status:</span>
+              <span style="font-family: var(--font-mono); color: #F59E0B;" data-i18n="mock_lic_val">DEMO Mode (Daily Courtesy)</span>
             </div>
             <div style="margin-top: 10px; padding: 10px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 8px;">
-              <span style="font-size: 0.78rem; color: #93C5FD;">💡 Arrastra tu archivo <code>license.key</code> aquí para activar sin reiniciar.</span>
+              <span style="font-size: 0.78rem; color: #93C5FD;" data-i18n-html="mock_tip">💡 Drag your <code>license.key</code> file here to activate without reinstalling.</span>
             </div>
           </div>
         </div>
@@ -533,33 +533,64 @@
     </div>
 
     <!-- SECTION: CODE INTEGRATION -->
-    <div class="section-title">Integración en 3 Líneas de Código (Frontend JavaScript)</div>
+    <div class="section-title" data-i18n="code_title">Result-Checked Integration (Frontend JavaScript)</div>
+    <p data-i18n-html="code_desc">Authorize the exact POS origin in CORS. On installations with an API key, pass the operational key via <code>Authorization: Bearer</code>, never the admin key. Never embed real keys in public pages. A spooler-accepted response does not confirm physical printing or drawer opening; an error must halt the flow, not turn into success.</p>
     <div class="code-window">
       <div class="window-header">
         <div class="dot dot-red"></div>
         <div class="dot dot-yellow"></div>
         <div class="dot dot-green"></div>
-        <span class="window-title">checkout.js — Integración directa con OmniBridge POS</span>
+        <span class="window-title" data-i18n="code_win_title">checkout.js — Direct integration with OmniBridge POS</span>
       </div>
-      <pre><code><span class="token-comment">// 1. Leer peso en tiempo real de la báscula serial:</span>
-<span class="token-keyword">const</span> { peso } = <span class="token-keyword">await</span> (<span class="token-keyword">await</span> <span class="token-func">fetch</span>(<span class="token-str">'http://localhost:8989/peso'</span>)).<span class="token-func">json</span>();
+      <pre><code id="pos-integration-example">const baseUrl = 'http://127.0.0.1:8989';
+const apiKey = ''; // Obtener de la configuración segura de la estación, si aplica.
 
-<span class="token-comment">// 2. Disparar apertura eléctrica de la gaveta de dinero:</span>
-<span class="token-keyword">await</span> <span class="token-func">fetch</span>(<span class="token-str">'http://localhost:8989/drawer'</span>, { method: <span class="token-str">'POST'</span> });
+async function callAgent(path, options = {}) {
+  const headers = new Headers(options.headers);
+  if (apiKey) headers.set('Authorization', `Bearer ${apiKey}`);
+  const response = await fetch(`${baseUrl}${path}`, { ...options, headers });
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error(`OmniBridge: HTTP ${response.status}, respuesta no JSON; no continuar ni reenviar automáticamente`);
+  }
+  if (!result || typeof result !== 'object' || Array.isArray(result)) {
+    throw new Error(`OmniBridge: HTTP ${response.status}, contrato de respuesta inválido`);
+  }
+  if (!response.ok || result.status === 'error' || result.ok === false) {
+    throw new Error(result.message || `OmniBridge: HTTP ${response.status}`);
+  }
+  if (result.is_simulated === true || result.mode === 'simulation') {
+    throw new Error('Resultado simulado: no confirma una operación física');
+  }
+  return result;
+}
 
-<span class="token-comment">// 3. Despachar ticket térmico sin ventana emergente de Chrome (sub-segundo):</span>
-<span class="token-keyword">await</span> <span class="token-func">fetch</span>(<span class="token-str">'http://localhost:8989/ticket'</span>, {
+// Conectar los errores al aviso del POS; no continuar la venta como si hubiera éxito.
+const reading = await callAgent('/api/v1/scale/weight');
+if (!Number.isFinite(reading.peso) || reading.peso &lt; 0 || reading.is_simulated !== false) {
+  throw new Error('Lectura de peso inválida o sin confirmación de modo físico');
+}
+const { peso } = reading;
+const drawer = await callAgent('/api/v1/drawer/open', { method: 'POST' });
+if (drawer.ok !== true || drawer.is_simulated !== false) {
+  throw new Error('La gaveta no confirmó el despacho físico');
+}
+const ticket = await callAgent('/api/v1/ticket', {
   method: <span class="token-str">'POST'</span>,
   headers: { <span class="token-str">'Content-Type'</span>: <span class="token-str">'application/json'</span> },
   body: JSON.<span class="token-func">stringify</span>({ content: <span class="token-str">"VENTA #101\nTotal: $25.00\nGRACIAS POR SU COMPRA\n"</span> })
-});</code></pre>
+});
+if (ticket.status !== 'ok') throw new Error('El ticket no confirmó su despacho');
+// Despacho aceptado no garantiza papel ni movimiento de gaveta; 504 es ambiguo.</code></pre>
     </div>
 
     <!-- SECTION: OS INSTALLATION INSTRUCTIONS -->
-    <div id="installation-section" class="section-title">Instalación y Despliegue por Sistema Operativo</div>
+    <div id="installation-section" class="section-title" data-i18n="inst_title">Installation &amp; Deployment by Operating System</div>
     <div class="card" style="margin-bottom: 60px;">
-      <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 1.05rem;">
-        OmniBridge POS se distribuye precompilado como un único binario nativo ultra-liviano (< 5 MB RAM) con scripts automatizados. Selecciona tu sistema operativo para ver el paso a paso:
+      <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 1.05rem;" data-i18n="inst_desc">
+        OmniBridge POS is distributed precompiled as a single ultra-lightweight native binary (&lt; 5 MB RAM) with automated scripts. Select your operating system for step-by-step instructions:
       </p>
 
       <!-- OS Tabs Buttons -->
@@ -571,30 +602,30 @@
           🐧 Linux (Ubuntu / Debian / CentOS)
         </button>
         <button id="tabBtnMac" class="btn" onclick="selectOsTab('mac')" style="width: auto; padding: 10px 24px; background: rgba(255,255,255,0.06); color: #94A3B8; font-weight: 700; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer;">
-          🍎 macOS (Apple Silicon & Intel)
+          🍎 macOS (Apple Silicon &amp; Intel)
         </button>
       </div>
 
       <!-- Windows Tab Content -->
       <div id="tabContentWin" style="display: block;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-          <h4 style="color: #60A5FA; font-size: 1.2rem;">Instalación en Windows (Servicio Permanente en Segundo Plano)</h4>
-          <span style="font-size: 0.8rem; background: rgba(59, 130, 246, 0.2); color: #93C5FD; padding: 4px 10px; border-radius: 6px;">Paquete: omnibridge-pos-windows-x86_64.zip</span>
+          <h4 style="color: #60A5FA; font-size: 1.2rem;" data-i18n="win_title">Windows Installation (Permanent Background Service)</h4>
+          <span style="font-size: 0.8rem; background: rgba(59, 130, 246, 0.2); color: #93C5FD; padding: 4px 10px; border-radius: 6px;" data-i18n="win_pkg">Package: omnibridge-pos-windows-x86_64.zip</span>
         </div>
         <ol style="margin-left: 20px; color: #CBD5E1; font-size: 0.95rem; line-height: 1.8;">
-          <li>Descarga el paquete oficial <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> desde <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
-          <li>Descomprime la carpeta completa directamente en <code>C:\PosAgent</code>.</li>
-          <li>Abre <strong>PowerShell como Administrador</strong> y ejecuta el script de instalación en 1 clic:
+          <li data-i18n-html="win_s1">Download the official <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> package from <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
+          <li data-i18n-html="win_s2">Verify the checksum and extract the full package into <code>C:\OmniBridgePackage</code>, separate from the <code>C:\PosAgent</code> installation. Do not overwrite a running installation.</li>
+          <li><span data-i18n-html="win_s3">Open <strong>PowerShell as Administrator</strong> and run the 1-click installation script:</span>
             <div style="background: #020617; border: 1px solid #1E293B; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: #A7F3D0;">
-              cd C:\PosAgent<br>
-              powershell -ExecutionPolicy Bypass -File .\scripts\install_windows_service.ps1
+              cd C:\OmniBridgePackage<br>
+              powershell -ExecutionPolicy Bypass -File .\scripts\install_windows_service.ps1 -InstallDir C:\PosAgent -Port 8989
             </div>
           </li>
-          <li>¡Listo! El agente se instala como Servicio de Windows (arranque automático al encender el PC). Abre <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a> para asignar periféricos.</li>
+          <li data-i18n-html="win_s4">The installer verifies service and HTTP liveness before reporting success. Run <code>.\scripts\diagnose_service.ps1 -Port 8989</code> and validate printing, scale, and drawer from the POS; startup does not certify peripherals. Open <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a> to review configuration.</li>
         </ol>
         <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1);">
-          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md#31-producci%C3%B3n-en-windows-pcs-facturadoras-de-tienda" target="_blank" style="font-size: 0.9rem; color: #38BDF8; text-decoration: underline; font-weight: 600;">
-            📘 Abrir Manual Técnico de Windows (NSSM, comandos manuales y spooler) &rarr;
+          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md" target="_blank" style="font-size: 0.9rem; color: #38BDF8; text-decoration: underline; font-weight: 600;" data-i18n="win_manual">
+            📘 Open Windows Technical Manual (NSSM, manual commands &amp; spooler) &rarr;
           </a>
         </div>
       </div>
@@ -602,28 +633,29 @@
       <!-- Linux Tab Content -->
       <div id="tabContentLinux" style="display: none;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-          <h4 style="color: #34D399; font-size: 1.2rem;">Instalación en Linux (Ubuntu, Debian, RHEL, Raspberry Pi)</h4>
-          <span style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.2); color: #6EE7B7; padding: 4px 10px; border-radius: 6px;">Paquete: omnibridge-pos-linux-x86_64.tar.gz</span>
+          <h4 style="color: #34D399; font-size: 1.2rem;" data-i18n="linux_title">Linux Installation (Ubuntu, Debian, RHEL, Raspberry Pi)</h4>
+          <span style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.2); color: #6EE7B7; padding: 4px 10px; border-radius: 6px;" data-i18n="linux_pkg">Package: omnibridge-pos-linux-x86_64.tar.gz</span>
         </div>
         <ol style="margin-left: 20px; color: #CBD5E1; font-size: 0.95rem; line-height: 1.8;">
-          <li>Descarga el paquete <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> desde <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
-          <li>Descomprime y otorga permisos de acceso al puerto serial COM/USB:
+          <li data-i18n-html="linux_s1">Download the <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> package from <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
+          <li><span data-i18n-html="linux_s2">Verify the checksum and extract outside the installed directory. The systemd service requires the <code>dialout</code> group to exist; check your distribution's permissions:</span>
             <div style="background: #020617; border: 1px solid #1E293B; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: #A7F3D0;">
               tar -xzf omnibridge-pos-linux-x86_64.tar.gz<br>
               cd omnibridge-pos-linux-x86_64<br>
-              sudo usermod -aG dialout $USER
+              getent group dialout
             </div>
           </li>
-          <li>Ejecuta el script de inicio o regístralo como servicio <strong>systemd</strong>:
+          <li><span data-i18n-html="linux_s3">Run the startup script or register it as a <strong>systemd</strong> service:</span>
             <div style="background: #020617; border: 1px solid #1E293B; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: #A7F3D0;">
-              ./scripts/run_macos_linux.sh
+              sudo bash scripts/install_linux_service.sh 8989<br>
+              sudo bash scripts/diagnose_service.sh 8989
             </div>
           </li>
-          <li>Abre tu navegador en <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a> para verificar el estado de los periféricos.</li>
+          <li data-i18n-html="linux_s4">Open your browser at <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a> to check peripheral status.</li>
         </ol>
         <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1);">
-          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md#32-producci%C3%B3n-en-linux-servidor-o-caja-con-systemd" target="_blank" style="font-size: 0.9rem; color: #34D399; text-decoration: underline; font-weight: 600;">
-            📘 Abrir Manual Técnico de Linux (Servicio systemd y permisos udev) &rarr;
+          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md" target="_blank" style="font-size: 0.9rem; color: #34D399; text-decoration: underline; font-weight: 600;" data-i18n="linux_manual">
+            📘 Open Linux Technical Manual (systemd service &amp; udev permissions) &rarr;
           </a>
         </div>
       </div>
@@ -631,101 +663,100 @@
       <!-- macOS Tab Content -->
       <div id="tabContentMac" style="display: none;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-          <h4 style="color: #C084FC; font-size: 1.2rem;">Instalación en macOS (Apple Silicon M1/M2/M3/M4 & Intel)</h4>
-          <span style="font-size: 0.8rem; background: rgba(139, 92, 246, 0.2); color: #DDD6FE; padding: 4px 10px; border-radius: 6px;">Paquete: omnibridge-pos-macos-arm64.tar.gz</span>
+          <h4 style="color: #C084FC; font-size: 1.2rem;" data-i18n="mac_title">macOS Installation (Apple Silicon M1/M2/M3/M4 &amp; Intel)</h4>
+          <span style="font-size: 0.8rem; background: rgba(139, 92, 246, 0.2); color: #DDD6FE; padding: 4px 10px; border-radius: 6px;" data-i18n="mac_pkg">Package: omnibridge-pos-macos-arm64.tar.gz</span>
         </div>
         <ol style="margin-left: 20px; color: #CBD5E1; font-size: 0.95rem; line-height: 1.8;">
-          <li>Descarga el paquete <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> desde <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
-          <li>Descomprime y retira la marca de cuarentena de Apple Gatekeeper:
+          <li data-i18n-html="mac_s1">Download the <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> package from <a href="https://github.com/dpadrino/omnibridge-pos-demo/releases" target="_blank" style="color: #38BDF8;">GitHub Releases</a>.</li>
+          <li><span data-i18n="mac_s2">Verify the checksum and extract outside the installed directory. Scripts do not remove quarantine: if Gatekeeper blocks the binary, stop and verify provenance/signature and authorization with your administrator:</span>
             <div style="background: #020617; border: 1px solid #1E293B; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: #A7F3D0;">
               tar -xzf omnibridge-pos-macos-arm64.tar.gz<br>
               cd omnibridge-pos-macos-arm64<br>
-              xattr -cr .<br>
               chmod +x pos-peripherals-agent scripts/run_macos_linux.sh
             </div>
           </li>
-          <li>Ejecuta el agente localmente:
+          <li><span data-i18n="mac_s3">Run the agent locally:</span>
             <div style="background: #020617; border: 1px solid #1E293B; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: #A7F3D0;">
               ./scripts/run_macos_linux.sh
             </div>
           </li>
-          <li>Abre tu navegador en <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a>.</li>
+          <li data-i18n-html="mac_s4">Open your browser at <a href="http://127.0.0.1:8989/" target="_blank" style="color: #38BDF8;">http://127.0.0.1:8989/</a>.</li>
         </ol>
         <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1);">
-          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md#22-en-macos-desarrollo-y-paquete-precompilado" target="_blank" style="font-size: 0.9rem; color: #C084FC; text-decoration: underline; font-weight: 600;">
-            📘 Abrir Manual Técnico de macOS (Launchd daemon y adaptadores USB) &rarr;
+          <a href="https://github.com/dpadrino/omnibridge-pos-demo/blob/main/docs/DEPLOYMENT_GUIDE.md" target="_blank" style="font-size: 0.9rem; color: #C084FC; text-decoration: underline; font-weight: 600;" data-i18n="mac_manual">
+            📘 Open macOS Technical Manual (launchd daemon &amp; USB adapters) &rarr;
           </a>
         </div>
       </div>
     </div>
 
     <!-- SECTION: COMMERCIAL PLANS -->
-    <div class="section-title">Planes Comerciales y Precios Oficiales</div>
+    <div class="section-title" data-i18n="plans_title">Commercial Plans &amp; Official Pricing</div>
     <div class="plans-grid">
       <!-- Plan 1 -->
       <div class="plan-card">
-        <div class="plan-title">Estación / Caja Anual</div>
-        <div class="plan-target">Para supermercados, panaderías y tiendas</div>
-        <div class="plan-price">$35 <span class="plan-period">USD / año</span></div>
+        <div class="plan-title" data-i18n="p1_title">Station / Annual</div>
+        <div class="plan-target" data-i18n="p1_target">For supermarkets, bakeries, and retail stores</div>
+        <div class="plan-price">$35 <span class="plan-period" data-i18n="p1_period">USD / year</span></div>
         <ul class="plan-features">
-          <li>Instalador 1-clic como Servicio Windows</li>
-          <li>Lectura de báscula e impresiones ilimitadas</li>
-          <li>Cero marcas de agua de evaluación</li>
-          <li>Asistente gráfico web de configuración (:8989)</li>
-          <li>Soporte técnico directo de puesta en marcha</li>
+          <li data-i18n="p1_f1">1-click Windows Service installer</li>
+          <li data-i18n="p1_f2">Unlimited scale reads and prints</li>
+          <li data-i18n="p1_f3">Zero evaluation watermarks</li>
+          <li data-i18n="p1_f4">Web configuration wizard (:8989)</li>
+          <li data-i18n="p1_f5">Direct onboarding technical support</li>
         </ul>
-        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20Estacion%20Anual%20($35)" target="_blank" class="btn btn-primary">
-          Comprar Licencia Anual
+        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20Estacion%20Anual%20($35)" target="_blank" class="btn btn-primary" data-i18n="p1_cta">
+          Buy Annual License
         </a>
       </div>
 
       <!-- Plan 2 -->
       <div class="plan-card featured">
-        <div class="plan-badge">MÁS POPULAR RETAIL</div>
-        <div class="plan-title">Estación Indefinida</div>
-        <div class="plan-target">Licencia perpetua de por vida por caja</div>
-        <div class="plan-price">$90 <span class="plan-period">USD (Pago único)</span></div>
+        <div class="plan-badge" data-i18n="p2_badge">MOST POPULAR RETAIL</div>
+        <div class="plan-title" data-i18n="p2_title">Perpetual Station</div>
+        <div class="plan-target" data-i18n="p2_target">Lifetime perpetual license per checkout</div>
+        <div class="plan-price">$90 <span class="plan-period" data-i18n="p2_period">USD (One-time)</span></div>
         <ul class="plan-features">
-          <li>Todo lo incluido en el Plan Estación</li>
-          <li><strong>Vigencia indefinida</strong> sin renovación anual</li>
-          <li>Activación offline con firma digital Ed25519</li>
-          <li>Auto-purga de cola de impresión del sistema</li>
-          <li>Actualizaciones de mantenimiento incluidas</li>
+          <li data-i18n="p2_f1">Everything included in Station Plan</li>
+          <li data-i18n-html="p2_f2"><strong>Perpetual validity</strong> with no annual renewal</li>
+          <li data-i18n="p2_f3">Offline activation with Ed25519 digital signature</li>
+          <li data-i18n="p2_f4">Automatic system print queue cleanup</li>
+          <li data-i18n="p2_f5">Maintenance updates included</li>
         </ul>
-        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20Estacion%20Indefinida%20($90)" target="_blank" class="btn btn-primary" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
-          Comprar Licencia Indefinida
+        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20Estacion%20Indefinida%20($90)" target="_blank" class="btn btn-primary" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);" data-i18n="p2_cta">
+          Buy Perpetual License
         </a>
       </div>
 
       <!-- Plan 3 -->
       <div class="plan-card">
-        <div class="plan-badge" style="background: #8B5CF6;">ESCALABILIDAD ILIMITADA</div>
-        <div class="plan-title">OEM / Marca Blanca</div>
-        <div class="plan-target">Para Casas de Software y creadores de ERPs/POS</div>
-        <div class="plan-price">$390 <span class="plan-period">USD (Pago único)</span></div>
+        <div class="plan-badge" style="background: #8B5CF6;" data-i18n="p3_badge">UNLIMITED SCALABILITY</div>
+        <div class="plan-title" data-i18n="p3_title">OEM / White-Label</div>
+        <div class="plan-target" data-i18n="p3_target">For Software Houses and ERP/POS creators</div>
+        <div class="plan-price">$390 <span class="plan-period" data-i18n="p3_period">USD (One-time)</span></div>
         <ul class="plan-features">
-          <li><strong>Distribución ilimitada</strong> a todos tus clientes</li>
-          <li>Bajo tu propio nombre comercial y logotipo</li>
-          <li><strong>Cero regalías por caja instalada</strong></li>
-          <li>Generador de licencias (Keygen) para tus clientes</li>
-          <li>Colección Postman y especificación OpenAPI 3.0</li>
+          <li data-i18n-html="p3_f1"><strong>Unlimited distribution</strong> to all your clients</li>
+          <li data-i18n="p3_f2">Under your own brand name and logo</li>
+          <li data-i18n-html="p3_f3"><strong>Zero royalties per installed checkout</strong></li>
+          <li data-i18n="p3_f4">License generator (Keygen) for your clients</li>
+          <li data-i18n="p3_f5">Postman collection &amp; OpenAPI 3.0 spec</li>
         </ul>
-        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20OEM%20Marca%20Blanca%20($390)" target="_blank" class="btn btn-primary" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
-          Comprar Licencia OEM ($390)
+        <a href="https://wa.me/584126165227?text=Hola%20Darwin,%20quiero%20comprar%20la%20Licencia%20OEM%20Marca%20Blanca%20($390)" target="_blank" class="btn btn-primary" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);" data-i18n="p3_cta">
+          Buy OEM License ($390)
         </a>
       </div>
     </div>
 
     <!-- FOOTER / CTA -->
     <footer>
-      <p style="font-size: 1.1rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px;">
-        OmniBridge POS™ — Desarrollado por Darwin Padrino
+      <p style="font-size: 1.1rem; color: #FFFFFF; font-weight: 700; margin-bottom: 8px;" data-i18n="footer_brand">
+        OmniBridge POS™ — Developed by Darwin Padrino
       </p>
-      <p style="margin-bottom: 16px;">
-        WhatsApp: <strong>+58 412-6165227</strong> • Correo: <strong>drinowar@gmail.com</strong>
+      <p style="margin-bottom: 16px;" data-i18n-html="footer_contact">
+        WhatsApp: <strong>+58 412-6165227</strong> • Email: <strong>drinowar@gmail.com</strong>
       </p>
       <p>
-        Repositorio DEMO Público: 
+        <span data-i18n="footer_repo">Public DEMO Repository:</span>
         <a href="https://github.com/dpadrino/omnibridge-pos-demo" target="_blank" style="color: #38BDF8; text-decoration: underline;">
           github.com/dpadrino/omnibridge-pos-demo
         </a>
@@ -748,15 +779,16 @@
     function triggerDrawer() {
       const icon = document.getElementById('drawerIcon');
       const status = document.getElementById('drawerStatus');
+      const dict = DEMO_I18N[currentDemoLang] || DEMO_I18N.en;
       icon.innerText = '🔓';
       icon.style.transform = 'scale(1.25)';
-      status.innerText = '¡Gaveta Abierta! (Pulso RJ11 Pin 2/5)';
+      status.innerText = dict.drawer_open;
       status.style.color = '#34D399';
 
       setTimeout(() => {
         icon.innerText = '🔒';
         icon.style.transform = 'scale(1)';
-        status.innerText = 'Gaveta Cerrada';
+        status.innerText = (DEMO_I18N[currentDemoLang] || DEMO_I18N.en).drawer_closed;
         status.style.color = '#94A3B8';
       }, 2500);
     }
@@ -779,6 +811,833 @@
         }
       });
     }
+
+    const DEMO_I18N = {
+      en: {
+        page_title: "OmniBridge POS™ — Interactive Visual Guide & Hardware Demo",
+        badge_top: "⚡ Definitive Rust Solution • No Ctrl+P Dialogs",
+        tagline: "Connect any Web or Cloud POS application (React, Vue, Laravel, Odoo, WooCommerce) to physical checkout peripherals in milliseconds via local HTTP calls.",
+        cta_download: "📦 Download DEMO (v1.3.0)",
+        cta_install: "🛠️ Installation Guide (Win / Linux / Mac)",
+        video_title: "Demo Video: Silent Printing & Scales in Action (44 sec)",
+        video_subtitle: "See how OmniBridge POS eliminates Chrome's print dialog at the root and connects scales and receipt printers instantly:",
+        video_fallback: "Your browser does not support direct HTML5 video playback.",
+        cmp_title: "The Browser Problem vs. The OmniBridge POS Solution",
+        cmp_old_badge: "❌ BEFORE (No Agent)",
+        cmp_old_heading: "The Checkout Counter Nightmare",
+        cmp_old_desc: "When clicking \"Pay\" in a web POS, Chrome forces its print dialog. The cashier loses 5 to 10 seconds per customer confirming the printer and the scale cannot be read:",
+        cmp_chrome_title: "🖨️ Print — Google Chrome",
+        cmp_chrome_dest: "<strong>Destination:</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Pages:</strong> All (1 page)",
+        cmp_chrome_wait: "⚠️ Waiting for manual cashier click on \"Print\"...",
+        cmp_old_result: "📉 Result: Slow queues, customer complaints, and manual weight typing errors.",
+        cmp_new_badge: "✅ NOW (OmniBridge POS)",
+        cmp_new_heading: "Instant Silent Printing (< 15ms)",
+        cmp_new_desc: "The web app sends a local <code>POST /ticket</code>. The Rust agent dispatches directly to the Windows/Linux/macOS spooler without opening any popup window:",
+        receipt_watermark: "*** DEMO MODE - OMNIBRIDGE POS ***",
+        receipt_thanks: "THANK YOU FOR YOUR PURCHASE!",
+        btn_sim_print: "⚡ Simulate Live Silent Print",
+        sim_title: "RS232 Electronic Scale & Cash Drawer Kick",
+        scale_heading: "Real-Time Weight Capture",
+        scale_desc: "Route: <code>GET http://127.0.0.1:8989/peso</code> — Direct COM port query.",
+        scale_label: "DIGITAL SCALE READING",
+        scale_stable: "● STABLE WEIGHT (OK)",
+        btn_w1: "Weigh 0.450 kg",
+        btn_w2: "Weigh 2.380 kg",
+        btn_w3: "Tare (0 kg)",
+        drawer_heading: "Cash Drawer Kick (RJ11)",
+        drawer_desc: "Route: <code>POST http://127.0.0.1:8989/drawer</code> — Pin 2 & 5 electrical pulse.",
+        drawer_closed: "Drawer Closed",
+        drawer_open: "Drawer Opened! (RJ11 Pin 2/5 Pulse)",
+        btn_drawer: "⚡ Trigger Opening Electrical Pulse",
+        dash_title: "Visual Setup Wizard & Host License Activator",
+        dash_heading: "Configure your station without touching code",
+        dash_desc: "OmniBridge POS includes a Visual Wizard accessible from your browser at <code>http://127.0.0.1:8989/</code>:",
+        dash_li1: "🔍 <strong>Smart Auto-Detection:</strong> Live list of serial COM ports and exact OS printer names.",
+        dash_li2: "💾 <strong>Atomic Persistence:</strong> Safely updates <code>config.toml</code> with automatic backup.",
+        dash_li3: "🔐 <strong>In-App License Manager:</strong> Real-time validity indicator and 1-click <code>.key</code> file activation.",
+        dash_li4: "🛡️ <strong>100% Offline Verification:</strong> Ed25519 digital signature with no internet required at checkout.",
+        dash_cta: "Open Web Wizard on Local Host (:8989)",
+        mock_title: "CONTROL PANEL — OMNIBRIDGE POS",
+        mock_active: "Active :8989",
+        mock_printer_lbl: "Receipt Printer:",
+        mock_printer_val: "EPSON TM-T20III (Detected)",
+        mock_scale_lbl: "Scale Port:",
+        mock_scale_val: "COM3 / auto (Active)",
+        mock_lic_lbl: "License Status:",
+        mock_lic_val: "DEMO Mode (Daily Courtesy)",
+        mock_tip: "💡 Drag your <code>license.key</code> file here to activate without reinstalling.",
+        code_title: "Result-Checked Integration (Frontend JavaScript)",
+        code_desc: "Authorize the exact POS origin in CORS. On installations with an API key, pass the operational key via <code>Authorization: Bearer</code>, never the admin key. Never embed real keys in public pages. A spooler-accepted response does not confirm physical printing or drawer opening; an error must halt the flow, not turn into success.",
+        code_win_title: "checkout.js — Direct integration with OmniBridge POS",
+        inst_title: "Installation & Deployment by Operating System",
+        inst_desc: "OmniBridge POS is distributed precompiled as a single ultra-lightweight native binary (< 5 MB RAM) with automated scripts. Select your operating system for step-by-step instructions:",
+        win_title: "Windows Installation (Permanent Background Service)",
+        win_pkg: "Package: omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Download the official <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> package from <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        win_s2: "Verify the checksum and extract the full package into <code>C:\\OmniBridgePackage</code>, separate from the <code>C:\\PosAgent</code> installation. Do not overwrite a running installation.",
+        win_s3: "Open <strong>PowerShell as Administrator</strong> and run the 1-click installation script:",
+        win_s4: "The installer verifies service and HTTP liveness before reporting success. Run <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> and validate printing, scale, and drawer from the POS; startup does not certify peripherals. Open <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> to review configuration.",
+        win_manual: "📘 Open Windows Technical Manual (NSSM, manual commands & spooler) →",
+        linux_title: "Linux Installation (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Package: omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Download the <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> package from <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        linux_s2: "Verify the checksum and extract outside the installed directory. The systemd service requires the <code>dialout</code> group to exist; check your distribution's permissions:",
+        linux_s3: "Run the startup script or register it as a <strong>systemd</strong> service:",
+        linux_s4: "Open your browser at <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> to check peripheral status.",
+        linux_manual: "📘 Open Linux Technical Manual (systemd service & udev permissions) →",
+        mac_title: "macOS Installation (Apple Silicon M1/M2/M3/M4 & Intel)",
+        mac_pkg: "Package: omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Download the <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> package from <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        mac_s2: "Verify the checksum and extract outside the installed directory. Scripts do not remove quarantine: if Gatekeeper blocks the binary, stop and verify provenance/signature and authorization with your administrator:",
+        mac_s3: "Run the agent locally:",
+        mac_s4: "Open your browser at <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 Open macOS Technical Manual (launchd daemon & USB adapters) →",
+        plans_title: "Commercial Plans & Official Pricing",
+        p1_title: "Station / Annual",
+        p1_target: "For supermarkets, bakeries, and retail stores",
+        p1_period: "USD / year",
+        p1_f1: "1-click Windows Service installer",
+        p1_f2: "Unlimited scale reads and prints",
+        p1_f3: "Zero evaluation watermarks",
+        p1_f4: "Web configuration wizard (:8989)",
+        p1_f5: "Direct onboarding technical support",
+        p1_cta: "Buy Annual License",
+        p2_badge: "MOST POPULAR RETAIL",
+        p2_title: "Perpetual Station",
+        p2_target: "Lifetime perpetual license per checkout",
+        p2_period: "USD (One-time)",
+        p2_f1: "Everything included in Station Plan",
+        p2_f2: "<strong>Perpetual validity</strong> with no annual renewal",
+        p2_f3: "Offline activation with Ed25519 digital signature",
+        p2_f4: "Automatic system print queue cleanup",
+        p2_f5: "Maintenance updates included",
+        p2_cta: "Buy Perpetual License",
+        p3_badge: "UNLIMITED SCALABILITY",
+        p3_title: "OEM / White-Label",
+        p3_target: "For Software Houses and ERP/POS creators",
+        p3_period: "USD (One-time)",
+        p3_f1: "<strong>Unlimited distribution</strong> to all your clients",
+        p3_f2: "Under your own brand name and logo",
+        p3_f3: "<strong>Zero royalties per installed checkout</strong>",
+        p3_f4: "License generator (Keygen) for your clients",
+        p3_f5: "Postman collection & OpenAPI 3.0 spec",
+        p3_cta: "Buy OEM License ($390)",
+        footer_brand: "OmniBridge POS™ — Developed by Darwin Padrino",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • Email: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Public DEMO Repository:"
+      },
+      es: {
+        page_title: "OmniBridge POS™ — Guía Visual Interactiva & Demostración de Hardware",
+        badge_top: "⚡ Solución Definitiva en Rust • Sin Diálogos Ctrl+P",
+        tagline: "Conecta cualquier aplicación POS Web o Cloud (React, Vue, Laravel, Odoo, WooCommerce) con periféricos físicos de caja en milisegundos mediante llamadas HTTP locales.",
+        cta_download: "📦 Descargar DEMO (v1.3.0)",
+        cta_install: "🛠️ Guía de Instalación (Win / Linux / Mac)",
+        video_title: "Video Demostrativo: Impresión Silenciosa y Básculas en Acción (44 seg)",
+        video_subtitle: "Mira cómo OmniBridge POS elimina de raíz la ventana emergente de Chrome y conecta balanzas y tiqueteras al instante:",
+        video_fallback: "Tu navegador no soporta reproducción directa de video HTML5.",
+        cmp_title: "El Problema de los Navegadores vs. La Solución OmniBridge POS",
+        cmp_old_badge: "❌ ANTES (Sin Agente)",
+        cmp_old_heading: "La Pesadilla de la Caja Registradora",
+        cmp_old_desc: "Al pulsar \"Cobrar\" en un POS web, Chrome abre su ventana de diálogo forzosa. El cajero pierde de 5 a 10 segundos por cliente confirmando la impresora y la balanza no puede ser leída:",
+        cmp_chrome_title: "🖨️ Imprimir — Google Chrome",
+        cmp_chrome_dest: "<strong>Destino:</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Páginas:</strong> Todo (1 página)",
+        cmp_chrome_wait: "⚠️ Esperando clic manual del cajero en \"Imprimir\"...",
+        cmp_old_result: "📉 Resultado: Colas lentas, quejas de clientes y errores al teclear el peso manual.",
+        cmp_new_badge: "✅ AHORA (OmniBridge POS)",
+        cmp_new_heading: "Impresión Silenciosa Instantánea (< 15ms)",
+        cmp_new_desc: "El sistema web envía un <code>POST /ticket</code> local. El agente en Rust despacha directamente al Spooler de Windows/Linux/macOS sin abrir ninguna ventana emergente:",
+        receipt_watermark: "*** MODO DEMO - OMNIBRIDGE POS ***",
+        receipt_thanks: "¡GRACIAS POR SU COMPRA!",
+        btn_sim_print: "⚡ Simular Impresión Silenciosa en Vivo",
+        sim_title: "Balanza Electrónica RS232 & Apertura de Gaveta",
+        scale_heading: "Captura de Peso en Tiempo Real",
+        scale_desc: "Ruta: <code>GET http://127.0.0.1:8989/peso</code> — Consulta directa al puerto COM.",
+        scale_label: "LECTURA DIGITAL DE BALANZA",
+        scale_stable: "● PESO ESTABLE (OK)",
+        btn_w1: "Pesar 0.450 kg",
+        btn_w2: "Pesar 2.380 kg",
+        btn_w3: "Tarar (0 kg)",
+        drawer_heading: "Disparo de Gaveta de Dinero (RJ11)",
+        drawer_desc: "Ruta: <code>POST http://127.0.0.1:8989/drawer</code> — Pulso eléctrico Pin 2 y 5.",
+        drawer_closed: "Gaveta Cerrada",
+        drawer_open: "¡Gaveta Abierta! (Pulso RJ11 Pin 2/5)",
+        btn_drawer: "⚡ Disparar Pulso Eléctrico de Apertura",
+        dash_title: "Nuevo Asistente Visual y Activador de Licencias en el Host",
+        dash_heading: "Configura tu equipo sin tocar código",
+        dash_desc: "OmniBridge POS incluye un Asistente Visual accesible desde el navegador en <code>http://127.0.0.1:8989/</code>:",
+        dash_li1: "🔍 <strong>Auto-detección inteligente:</strong> Lista en vivo de puertos COM seriales y nombres exactos de impresoras del sistema operativo.",
+        dash_li2: "💾 <strong>Persistencia atómica:</strong> Actualiza de forma segura <code>config.toml</code> con respaldo automático.",
+        dash_li3: "🔐 <strong>In-App License Manager:</strong> Indicador de vigencia en tiempo real y activación en 1 clic cargando el archivo <code>.key</code>.",
+        dash_li4: "🛡️ <strong>Verificación 100% Offline:</strong> Firma digital Ed25519 sin requerir conexión a internet en caja.",
+        dash_cta: "Abrir Asistente Web en tu Host Local (:8989)",
+        mock_title: "PANEL DE CONTROL — OMNIBRIDGE POS",
+        mock_active: "Activo :8989",
+        mock_printer_lbl: "Impresora de Tickets:",
+        mock_printer_val: "EPSON TM-T20III (Detectada)",
+        mock_scale_lbl: "Puerto Báscula:",
+        mock_scale_val: "COM3 / auto (Activo)",
+        mock_lic_lbl: "Estado de Licencia:",
+        mock_lic_val: "Modo DEMO (Cortesía Diaria)",
+        mock_tip: "💡 Arrastra tu archivo <code>license.key</code> aquí para activar sin reiniciar.",
+        code_title: "Integración con comprobación de resultados (Frontend JavaScript)",
+        code_desc: "Autoriza el origen exacto del POS en CORS. En instalaciones con API key, usa la clave operativa mediante <code>Authorization: Bearer</code>, nunca la clave administrativa. No incrustes claves reales en páginas públicas. Una respuesta aceptada por el spooler no confirma impresión ni apertura física; un error debe interrumpir el flujo, no convertirse en éxito.",
+        code_win_title: "checkout.js — Integración directa con OmniBridge POS",
+        inst_title: "Instalación y Despliegue por Sistema Operativo",
+        inst_desc: "OmniBridge POS se distribuye precompilado como un único binario nativo ultra-liviano (< 5 MB RAM) con scripts automatizados. Selecciona tu sistema operativo para ver el paso a paso:",
+        win_title: "Instalación en Windows (Servicio Permanente en Segundo Plano)",
+        win_pkg: "Paquete: omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Descarga el paquete oficial <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> desde <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        win_s2: "Verifica el checksum y descomprime el paquete completo en <code>C:\\OmniBridgePackage</code>, separado de la instalación <code>C:\\PosAgent</code>. No sobrescribas una instalación en ejecución.",
+        win_s3: "Abre <strong>PowerShell como Administrador</strong> y ejecuta el script de instalación en 1 clic:",
+        win_s4: "El instalador comprueba servicio y HTTP antes de anunciar éxito. Ejecuta <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> y valida impresión, pesada y gaveta desde el POS; el arranque no certifica los periféricos. Abre <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> para revisar configuración.",
+        win_manual: "📘 Abrir Manual Técnico de Windows (NSSM, comandos manuales y spooler) →",
+        linux_title: "Instalación en Linux (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Paquete: omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Descarga el paquete <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> desde <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        linux_s2: "Verifica el checksum y descomprime fuera del directorio instalado. El servicio systemd requiere que el grupo <code>dialout</code> exista; consulta los permisos de tu distribución:",
+        linux_s3: "Ejecuta el script de inicio o regístralo como servicio <strong>systemd</strong>:",
+        linux_s4: "Abre tu navegador en <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> para verificar el estado de los periféricos.",
+        linux_manual: "📘 Abrir Manual Técnico de Linux (Servicio systemd y permisos udev) →",
+        mac_title: "Instalación en macOS (Apple Silicon M1/M2/M3/M4 & Intel)",
+        mac_pkg: "Paquete: omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Descarga el paquete <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> desde <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        mac_s2: "Verifica el checksum y descomprime fuera del directorio instalado. Los scripts no eliminan la cuarentena: si Gatekeeper bloquea el binario, detente y revisa procedencia/firma y autorización con el administrador:",
+        mac_s3: "Ejecuta el agente localmente:",
+        mac_s4: "Abre tu navegador en <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 Abrir Manual Técnico de macOS (Launchd daemon y adaptadores USB) →",
+        plans_title: "Planes Comerciales y Precios Oficiales",
+        p1_title: "Estación / Caja Anual",
+        p1_target: "Para supermercados, panaderías y tiendas",
+        p1_period: "USD / año",
+        p1_f1: "Instalador 1-clic como Servicio Windows",
+        p1_f2: "Lectura de báscula e impresiones ilimitadas",
+        p1_f3: "Cero marcas de agua de evaluación",
+        p1_f4: "Asistente gráfico web de configuración (:8989)",
+        p1_f5: "Soporte técnico directo de puesta en marcha",
+        p1_cta: "Comprar Licencia Anual",
+        p2_badge: "MÁS POPULAR RETAIL",
+        p2_title: "Estación Indefinida",
+        p2_target: "Licencia perpetua de por vida por caja",
+        p2_period: "USD (Pago único)",
+        p2_f1: "Todo lo incluido en el Plan Estación",
+        p2_f2: "<strong>Vigencia indefinida</strong> sin renovación anual",
+        p2_f3: "Activación offline con firma digital Ed25519",
+        p2_f4: "Auto-purga de cola de impresión del sistema",
+        p2_f5: "Actualizaciones de mantenimiento incluidas",
+        p2_cta: "Comprar Licencia Indefinida",
+        p3_badge: "ESCALABILIDAD ILIMITADA",
+        p3_title: "OEM / Marca Blanca",
+        p3_target: "Para Casas de Software y creadores de ERPs/POS",
+        p3_period: "USD (Pago único)",
+        p3_f1: "<strong>Distribución ilimitada</strong> a todos tus clientes",
+        p3_f2: "Bajo tu propio nombre comercial y logotipo",
+        p3_f3: "<strong>Cero regalías por caja instalada</strong>",
+        p3_f4: "Generador de licencias (Keygen) para tus clientes",
+        p3_f5: "Colección Postman y especificación OpenAPI 3.0",
+        p3_cta: "Comprar Licencia OEM ($390)",
+        footer_brand: "OmniBridge POS™ — Desarrollado por Darwin Padrino",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • Correo: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Repositorio DEMO Público:"
+      },
+      pt: {
+        page_title: "OmniBridge POS™ — Guia Visual Interativo & Demonstração de Hardware",
+        badge_top: "⚡ Solução Definitiva em Rust • Sem Diálogos Ctrl+P",
+        tagline: "Conecte qualquer aplicação POS Web ou Cloud (React, Vue, Laravel, Odoo, WooCommerce) a periféricos físicos de caixa em milissegundos via chamadas HTTP locais.",
+        cta_download: "📦 Baixar DEMO (v1.3.0)",
+        cta_install: "🛠️ Guia de Instalação (Win / Linux / Mac)",
+        video_title: "Vídeo Demonstrativo: Impressão Silenciosa e Balanças em Ação (44 seg)",
+        video_subtitle: "Veja como o OmniBridge POS elimina a janela de impressão do Chrome e conecta balanças e impressoras térmicas instantaneamente:",
+        video_fallback: "Seu navegador não suporta reprodução direta de vídeo HTML5.",
+        cmp_title: "O Problema dos Navegadores vs. A Solução OmniBridge POS",
+        cmp_old_badge: "❌ ANTES (Sem Agente)",
+        cmp_old_heading: "O Pesadelo do Caixa",
+        cmp_old_desc: "Ao clicar em \"Pagar\" em um PDV web, o Chrome abre o diálogo obrigatório. O operador perde 5 a 10 segundos por cliente e a balança não pode ser lida:",
+        cmp_chrome_title: "🖨️ Imprimir — Google Chrome",
+        cmp_chrome_dest: "<strong>Destino:</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Páginas:</strong> Tudo (1 página)",
+        cmp_chrome_wait: "⚠️ Aguardando clique manual em \"Imprimir\"...",
+        cmp_old_result: "📉 Resultado: Filas lentas, reclamações e erros de digitação manual de peso.",
+        cmp_new_badge: "✅ AGORA (OmniBridge POS)",
+        cmp_new_heading: "Impressão Silenciosa Instantânea (< 15ms)",
+        cmp_new_desc: "O sistema web envia um <code>POST /ticket</code> local. O agente em Rust envia direto ao Spooler sem abrir janelas:",
+        receipt_watermark: "*** MODO DEMO - OMNIBRIDGE POS ***",
+        receipt_thanks: "OBRIGADO PELA PREFERÊNCIA!",
+        btn_sim_print: "⚡ Simular Impressão Silenciosa ao Vivo",
+        sim_title: "Balança Eletrônica RS232 & Abertura de Gaveta",
+        scale_heading: "Captura de Peso em Tempo Real",
+        scale_desc: "Rota: <code>GET http://127.0.0.1:8989/peso</code> — Consulta direta à porta COM.",
+        scale_label: "LEITURA DIGITAL DA BALANÇA",
+        scale_stable: "● PESO ESTÁVEL (OK)",
+        btn_w1: "Pesar 0.450 kg",
+        btn_w2: "Pesar 2.380 kg",
+        btn_w3: "Tara (0 kg)",
+        drawer_heading: "Abertura de Gaveta de Dinheiro (RJ11)",
+        drawer_desc: "Rota: <code>POST http://127.0.0.1:8989/drawer</code> — Pulso elétrico Pino 2 e 5.",
+        drawer_closed: "Gaveta Fechada",
+        drawer_open: "Gaveta Aberta! (Pulso RJ11 Pino 2/5)",
+        btn_drawer: "⚡ Disparar Pulso Elétrico de Abertura",
+        dash_title: "Assistente Visual e Ativador de Licenças no Host",
+        dash_heading: "Configure sua estação sem tocar em código",
+        dash_desc: "O OmniBridge POS inclui um Assistente Visual acessível pelo navegador em <code>http://127.0.0.1:8989/</code>:",
+        dash_li1: "🔍 <strong>Auto-detecção inteligente:</strong> Lista ao vivo de portas COM seriais e nomes exatos de impressoras.",
+        dash_li2: "💾 <strong>Persistência atômica:</strong> Atualiza <code>config.toml</code> com backup automático.",
+        dash_li3: "🔐 <strong>Gerenciador de Licenças:</strong> Indicador em tempo real e ativação em 1 clique com arquivo <code>.key</code>.",
+        dash_li4: "🛡️ <strong>Verificação 100% Offline:</strong> Assinatura digital Ed25519 sem internet no caixa.",
+        dash_cta: "Abrir Assistente Web no Host Local (:8989)",
+        mock_title: "PAINEL DE CONTROLE — OMNIBRIDGE POS",
+        mock_active: "Ativo :8989",
+        mock_printer_lbl: "Impressora de Cupons:",
+        mock_printer_val: "EPSON TM-T20III (Detectada)",
+        mock_scale_lbl: "Porta da Balança:",
+        mock_scale_val: "COM3 / auto (Ativa)",
+        mock_lic_lbl: "Status da Licença:",
+        mock_lic_val: "Modo DEMO (Cortesia Diária)",
+        mock_tip: "💡 Arraste seu arquivo <code>license.key</code> aqui para ativar sem reinstalar.",
+        code_title: "Integração com verificação de resultados (Frontend JavaScript)",
+        code_desc: "Autorize a origem exata do PDV em CORS. Em instalações com API key, use <code>Authorization: Bearer</code>, nunca a chave admin. Nunca exponha chaves reais em páginas públicas. Uma resposta aceita pelo spooler não confirma impressão física; erros devem interromper o fluxo.",
+        code_win_title: "checkout.js — Integração direta com OmniBridge POS",
+        inst_title: "Instalação e Implantação por Sistema Operacional",
+        inst_desc: "O OmniBridge POS é distribuído como um único binário nativo ultraleve (< 5 MB RAM) com scripts automatizados. Selecione seu sistema:",
+        win_title: "Instalação no Windows (Serviço em Segundo Plano)",
+        win_pkg: "Pacote: omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Baixe o pacote oficial <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> em <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        win_s2: "Verifique o checksum e extraia em <code>C:\\OmniBridgePackage</code>, separado de <code>C:\\PosAgent</code>. Não sobrescreva uma instalação em execução.",
+        win_s3: "Abra o <strong>PowerShell como Administrador</strong> e execute o script de instalação:",
+        win_s4: "O instalador verifica serviço e HTTP antes de concluir. Execute <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> e valide os periféricos em <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        win_manual: "📘 Abrir Manual Técnico do Windows (NSSM e spooler) →",
+        linux_title: "Instalação no Linux (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Pacote: omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Baixe <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> em <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        linux_s2: "Verifique o checksum e extraia fora do diretório instalado. O serviço systemd requer o grupo <code>dialout</code>:",
+        linux_s3: "Execute o script ou registre como serviço <strong>systemd</strong>:",
+        linux_s4: "Abra <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> no navegador.",
+        linux_manual: "📘 Abrir Manual Técnico do Linux (systemd e udev) →",
+        mac_title: "Instalação no macOS (Apple Silicon & Intel)",
+        mac_pkg: "Pacote: omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Baixe <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> em <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        mac_s2: "Verifique o checksum e extraia fora do diretório instalado. Se o Gatekeeper bloquear o binário, verifique a assinatura com o administrador:",
+        mac_s3: "Execute o agente localmente:",
+        mac_s4: "Abra <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 Abrir Manual Técnico do macOS (launchd e USB) →",
+        plans_title: "Planos Comerciais e Preços Oficiais",
+        p1_title: "Estação / Anual",
+        p1_target: "Para supermercados, padarias e lojas",
+        p1_period: "USD / ano",
+        p1_f1: "Instalador 1-clique como Serviço Windows",
+        p1_f2: "Leitura de balança e impressões ilimitadas",
+        p1_f3: "Zero marcas d'água de avaliação",
+        p1_f4: "Assistente gráfico web (:8989)",
+        p1_f5: "Suporte técnico direto na implantação",
+        p1_cta: "Comprar Licença Anual",
+        p2_badge: "MAIS POPULAR VAREJO",
+        p2_title: "Estação Perpétua",
+        p2_target: "Licença vitalícia por caixa",
+        p2_period: "USD (Pagamento único)",
+        p2_f1: "Tudo incluído no Plano Estação",
+        p2_f2: "<strong>Validade perpétua</strong> sem renovação anual",
+        p2_f3: "Ativação offline com assinatura Ed25519",
+        p2_f4: "Limpeza automática da fila de impressão",
+        p2_f5: "Atualizações de manutenção incluídas",
+        p2_cta: "Comprar Licença Perpétua",
+        p3_badge: "ESCALABILIDADE ILIMITADA",
+        p3_title: "OEM / White-Label",
+        p3_target: "Para Software Houses e criadores de ERP/PDV",
+        p3_period: "USD (Pagamento único)",
+        p3_f1: "<strong>Distribuição ilimitada</strong> para seus clientes",
+        p3_f2: "Com seu próprio nome e logotipo",
+        p3_f3: "<strong>Zero royalties por caixa instalado</strong>",
+        p3_f4: "Gerador de licenças (Keygen) para clientes",
+        p3_f5: "Coleção Postman e especificação OpenAPI 3.0",
+        p3_cta: "Comprar Licença OEM ($390)",
+        footer_brand: "OmniBridge POS™ — Desenvolvido por Darwin Padrino",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • E-mail: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Repositório DEMO Público:"
+      },
+      fr: {
+        page_title: "OmniBridge POS™ — Guide Visuel Interactif & Démo Matérielle",
+        badge_top: "⚡ Solution Rust Définitive • Sans Boîtes Ctrl+P",
+        tagline: "Connectez toute application POS Web ou Cloud (React, Vue, Laravel, Odoo, WooCommerce) aux périphériques physiques de caisse en millisecondes via HTTP local.",
+        cta_download: "📦 Télécharger la DÉMO (v1.3.0)",
+        cta_install: "🛠️ Guide d'installation (Win / Linux / Mac)",
+        video_title: "Vidéo Démo : Impression Silencieuse & Balances en Action (44 s)",
+        video_subtitle: "Découvrez comment OmniBridge POS supprime la boîte de dialogue Chrome et connecte balances et imprimantes instantanément :",
+        video_fallback: "Votre navigateur ne prend pas en charge la lecture vidéo HTML5.",
+        cmp_title: "Le Problème des Navigateurs vs. La Solution OmniBridge POS",
+        cmp_old_badge: "❌ AVANT (Sans Agent)",
+        cmp_old_heading: "Le Cauchemar de la Caisse",
+        cmp_old_desc: "En cliquant sur « Payer », Chrome force sa fenêtre d'impression. Le caissier perd 5 à 10 secondes par client et la balance reste illisible :",
+        cmp_chrome_title: "🖨️ Imprimer — Google Chrome",
+        cmp_chrome_dest: "<strong>Destination :</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Pages :</strong> Tout (1 page)",
+        cmp_chrome_wait: "⚠️ En attente du clic manuel sur « Imprimer »...",
+        cmp_old_result: "📉 Résultat : Files d'attente lentes et erreurs de saisie manuelle du poids.",
+        cmp_new_badge: "✅ MAINTENANT (OmniBridge POS)",
+        cmp_new_heading: "Impression Silencieuse Instantanée (< 15ms)",
+        cmp_new_desc: "L'application web envoie un <code>POST /ticket</code> local. L'agent Rust transmet directement au spouleur sans aucune fenêtre :",
+        receipt_watermark: "*** MODE DÉMO - OMNIBRIDGE POS ***",
+        receipt_thanks: "MERCI POUR VOTRE ACHAT !",
+        btn_sim_print: "⚡ Simuler une Impression Silencieuse",
+        sim_title: "Balance Électronique RS232 & Tiroir-Caisse",
+        scale_heading: "Capture du Poids en Temps Réel",
+        scale_desc: "Route : <code>GET http://127.0.0.1:8989/peso</code> — Requête directe sur port COM.",
+        scale_label: "LECTURE NUMÉRIQUE DE LA BALANCE",
+        scale_stable: "● POIDS STABLE (OK)",
+        btn_w1: "Peser 0.450 kg",
+        btn_w2: "Peser 2.380 kg",
+        btn_w3: "Tare (0 kg)",
+        drawer_heading: "Ouverture du Tiroir-Caisse (RJ11)",
+        drawer_desc: "Route : <code>POST http://127.0.0.1:8989/drawer</code> — Impulsion Broches 2 & 5.",
+        drawer_closed: "Tiroir Fermé",
+        drawer_open: "Tiroir Ouvert ! (Impulsion RJ11 2/5)",
+        btn_drawer: "⚡ Déclencher l'Impulsion d'Ouverture",
+        dash_title: "Assistant Visuel & Activateur de Licence sur l'Hôte",
+        dash_heading: "Configurez votre poste sans toucher au code",
+        dash_desc: "OmniBridge POS inclut un Assistant Visuel accessible depuis votre navigateur sur <code>http://127.0.0.1:8989/</code> :",
+        dash_li1: "🔍 <strong>Auto-détection intelligente :</strong> Liste en direct des ports COM et imprimantes OS.",
+        dash_li2: "💾 <strong>Persistance atomique :</strong> Met à jour <code>config.toml</code> avec sauvegarde automatique.",
+        dash_li3: "🔐 <strong>Gestionnaire de Licences :</strong> Activation en 1 clic via fichier <code>.key</code>.",
+        dash_li4: "🛡️ <strong>Vérification 100% Hors-ligne :</strong> Signature numérique Ed25519 sans internet.",
+        dash_cta: "Ouvrir l'Assistant Web Local (:8989)",
+        mock_title: "PANNEAU DE CONTRÔLE — OMNIBRIDGE POS",
+        mock_active: "Actif :8989",
+        mock_printer_lbl: "Imprimante Tickets :",
+        mock_printer_val: "EPSON TM-T20III (Détectée)",
+        mock_scale_lbl: "Port Balance :",
+        mock_scale_val: "COM3 / auto (Actif)",
+        mock_lic_lbl: "Statut Licence :",
+        mock_lic_val: "Mode DÉMO (Courtoisie)",
+        mock_tip: "💡 Glissez votre fichier <code>license.key</code> ici pour activer sans réinstaller.",
+        code_title: "Intégration avec vérification des résultats (Frontend JavaScript)",
+        code_desc: "Autorisez l'origine exacte du POS dans CORS. Utilisez <code>Authorization: Bearer</code> avec la clé opérationnelle, jamais la clé admin. Une réponse acceptée par le spouleur ne confirme pas l'impression physique ; toute erreur doit stopper le flux.",
+        code_win_title: "checkout.js — Intégration directe avec OmniBridge POS",
+        inst_title: "Installation & Déploiement par Système d'Exploitation",
+        inst_desc: "OmniBridge POS est distribué en binaire natif ultra-léger (< 5 Mo RAM) avec scripts automatisés. Choisissez votre OS :",
+        win_title: "Installation Windows (Service en Arrière-Plan)",
+        win_pkg: "Paquet : omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Téléchargez <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> depuis <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        win_s2: "Vérifiez le checksum et extrayez dans <code>C:\\OmniBridgePackage</code>, séparé de <code>C:\\PosAgent</code>.",
+        win_s3: "Ouvrez <strong>PowerShell en Administrateur</strong> et exécutez le script :",
+        win_s4: "L'installeur vérifie le service et HTTP. Exécutez <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> et ouvrez <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        win_manual: "📘 Ouvrir le Manuel Technique Windows →",
+        linux_title: "Installation Linux (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Paquet : omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Téléchargez <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> depuis <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        linux_s2: "Vérifiez le checksum et extrayez hors du répertoire installé. Le service systemd requiert le groupe <code>dialout</code> :",
+        linux_s3: "Exécutez le script ou enregistrez le service <strong>systemd</strong> :",
+        linux_s4: "Ouvrez <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a> dans votre navigateur.",
+        linux_manual: "📘 Ouvrir le Manuel Technique Linux →",
+        mac_title: "Installation macOS (Apple Silicon & Intel)",
+        mac_pkg: "Paquet : omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Téléchargez <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> depuis <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        mac_s2: "Vérifiez le checksum et extrayez hors du répertoire installé. Si Gatekeeper bloque le binaire, vérifiez la signature avec l'administrateur :",
+        mac_s3: "Exécutez l'agent localement :",
+        mac_s4: "Ouvrez <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 Ouvrir le Manuel Technique macOS →",
+        plans_title: "Offres Commerciales & Tarifs Officiels",
+        p1_title: "Poste / Annuel",
+        p1_target: "Pour supermarchés, boulangeries et commerces",
+        p1_period: "USD / an",
+        p1_f1: "Installeur 1-clic Service Windows",
+        p1_f2: "Lectures balance & impressions illimitées",
+        p1_f3: "Zéro filigrane d'évaluation",
+        p1_f4: "Assistant web de configuration (:8989)",
+        p1_f5: "Support technique direct au démarrage",
+        p1_cta: "Acheter Licence Annuelle",
+        p2_badge: "LE PLUS POPULAIRE",
+        p2_title: "Poste Perpétuel",
+        p2_target: "Licence à vie par caisse",
+        p2_period: "USD (Paiement unique)",
+        p2_f1: "Tout le contenu du Plan Poste",
+        p2_f2: "<strong>Validité perpétuelle</strong> sans renouvellement",
+        p2_f3: "Activation hors-ligne par signature Ed25519",
+        p2_f4: "Purge automatique de la file d'impression",
+        p2_f5: "Mises à jour de maintenance incluses",
+        p2_cta: "Acheter Licence Perpétuelle",
+        p3_badge: "ÉVOLUTIVITÉ ILLIMITÉE",
+        p3_title: "OEM / Marque Blanche",
+        p3_target: "Pour Éditeurs de Logiciels & ERP/POS",
+        p3_period: "USD (Paiement unique)",
+        p3_f1: "<strong>Distribution illimitée</strong> à tous vos clients",
+        p3_f2: "Sous votre propre marque et logo",
+        p3_f3: "<strong>Zéro redevance par caisse installée</strong>",
+        p3_f4: "Générateur de licences (Keygen) inclus",
+        p3_f5: "Collection Postman & spécification OpenAPI 3.0",
+        p3_cta: "Acheter Licence OEM ($390)",
+        footer_brand: "OmniBridge POS™ — Développé par Darwin Padrino",
+        footer_contact: "WhatsApp : <strong>+58 412-6165227</strong> • E-mail : <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Dépôt DÉMO Public :"
+      },
+      de: {
+        page_title: "OmniBridge POS™ — Interaktiver Leitfaden & Hardware-Demo",
+        badge_top: "⚡ Definitive Rust-Lösung • Ohne Strg+P-Dialoge",
+        tagline: "Verbinden Sie jede Web- oder Cloud-POS-Anwendung (React, Vue, Laravel, Odoo, WooCommerce) in Millisekunden per lokalem HTTP mit Kassen-Peripheriegeräten.",
+        cta_download: "📦 DEMO herunterladen (v1.3.0)",
+        cta_install: "🛠️ Installationsanleitung (Win / Linux / Mac)",
+        video_title: "Demo-Video: Stiller Druck & Waagen in Aktion (44 Sek.)",
+        video_subtitle: "Sehen Sie, wie OmniBridge POS den Chrome-Druckdialog entfernt und Waagen sowie Bondrucker sofort verbindet:",
+        video_fallback: "Ihr Browser unterstützt keine direkte HTML5-Videowiedergabe.",
+        cmp_title: "Das Browser-Problem vs. Die OmniBridge POS-Lösung",
+        cmp_old_badge: "❌ VORHER (Ohne Agent)",
+        cmp_old_heading: "Der Kassen-Albtraum",
+        cmp_old_desc: "Beim Klick auf „Bezahlen“ erzwingt Chrome seinen Druckdialog. Der Kassierer verliert 5–10 Sekunden pro Kunde:",
+        cmp_chrome_title: "🖨️ Drucken — Google Chrome",
+        cmp_chrome_dest: "<strong>Ziel:</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Seiten:</strong> Alle (1 Seite)",
+        cmp_chrome_wait: "⚠️ Warten auf manuellen Klick auf „Drucken“...",
+        cmp_old_result: "📉 Ergebnis: Lange Warteschlangen und manuelle Gewichtsfehler.",
+        cmp_new_badge: "✅ JETZT (OmniBridge POS)",
+        cmp_new_heading: "Sofortiger Stiller Druck (< 15ms)",
+        cmp_new_desc: "Die Web-App sendet ein lokales <code>POST /ticket</code>. Der Rust-Agent druckt direkt ohne Popup:",
+        receipt_watermark: "*** DEMO-MODUS - OMNIBRIDGE POS ***",
+        receipt_thanks: "VIELEN DANK FÜR IHREN EINKAUF!",
+        btn_sim_print: "⚡ Stillen Druck live simulieren",
+        sim_title: "RS232-Waage & Kassenladen-Impuls",
+        scale_heading: "Echtzeit-Gewichtserfassung",
+        scale_desc: "Route: <code>GET http://127.0.0.1:8989/peso</code> — Direkte COM-Port-Abfrage.",
+        scale_label: "DIGITALE WAAGENANZEIGE",
+        scale_stable: "● STABILES GEWICHT (OK)",
+        btn_w1: "0.450 kg wiegen",
+        btn_w2: "2.380 kg wiegen",
+        btn_w3: "Tara (0 kg)",
+        drawer_heading: "Kassenladen-Auslösung (RJ11)",
+        drawer_desc: "Route: <code>POST http://127.0.0.1:8989/drawer</code> — Pin 2 & 5 Impuls.",
+        drawer_closed: "Kassenlade Geschlossen",
+        drawer_open: "Kassenlade Geöffnet! (RJ11 Pin 2/5)",
+        btn_drawer: "⚡ Öffnungsimpuls auslösen",
+        dash_title: "Visueller Assistent & Host-Lizenzaktivierung",
+        dash_heading: "Station ohne Code konfigurieren",
+        dash_desc: "OmniBridge POS enthält einen Web-Assistenten unter <code>http://127.0.0.1:8989/</code>:",
+        dash_li1: "🔍 <strong>Auto-Erkennung:</strong> Live-Liste der COM-Ports und Systemdrucker.",
+        dash_li2: "💾 <strong>Atomare Speicherung:</strong> Aktualisiert <code>config.toml</code> mit Backup.",
+        dash_li3: "🔐 <strong>Lizenz-Manager:</strong> 1-Klick-Aktivierung per <code>.key</code>-Datei.",
+        dash_li4: "🛡️ <strong>100% Offline-Prüfung:</strong> Ed25519-Signatur ohne Internet.",
+        dash_cta: "Web-Assistent öffnen (:8989)",
+        mock_title: "KONTROLLPANEL — OMNIBRIDGE POS",
+        mock_active: "Aktiv :8989",
+        mock_printer_lbl: "Bondrucker:",
+        mock_printer_val: "EPSON TM-T20III (Erkannt)",
+        mock_scale_lbl: "Waagen-Port:",
+        mock_scale_val: "COM3 / auto (Aktiv)",
+        mock_lic_lbl: "Lizenzstatus:",
+        mock_lic_val: "DEMO-Modus",
+        mock_tip: "💡 <code>license.key</code> hierher ziehen zur Aktivierung.",
+        code_title: "Ergebnisgeprüfte Integration (Frontend JavaScript)",
+        code_desc: "Autorisieren Sie die POS-Origin in CORS. Nutzen Sie <code>Authorization: Bearer</code> mit dem operativen Schlüssel. Eine Spooler-Antwort bestätigt keinen physischen Druck; Fehler müssen den Ablauf stoppen.",
+        code_win_title: "checkout.js — Direkte Integration mit OmniBridge POS",
+        inst_title: "Installation & Bereitstellung nach Betriebssystem",
+        inst_desc: "OmniBridge POS wird als leichtgewichtiges natives Binary (< 5 MB RAM) mit Skripten geliefert:",
+        win_title: "Windows-Installation (Hintergrunddienst)",
+        win_pkg: "Paket: omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Laden Sie <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> von <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> herunter.",
+        win_s2: "Prüfen Sie die Prüfsumme und entpacken Sie nach <code>C:\\OmniBridgePackage</code>.",
+        win_s3: "Öffnen Sie <strong>PowerShell als Administrator</strong> und führen Sie das Skript aus:",
+        win_s4: "Prüfen Sie mit <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> und öffnen Sie <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        win_manual: "📘 Windows-Handbuch öffnen →",
+        linux_title: "Linux-Installation (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Paket: omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Laden Sie <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> von <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> herunter.",
+        linux_s2: "Prüfen Sie die Prüfsumme und entpacken Sie. systemd benötigt die Gruppe <code>dialout</code>:",
+        linux_s3: "Installieren Sie den <strong>systemd</strong>-Dienst:",
+        linux_s4: "Öffnen Sie <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        linux_manual: "📘 Linux-Handbuch öffnen →",
+        mac_title: "macOS-Installation (Apple Silicon & Intel)",
+        mac_pkg: "Paket: omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Laden Sie <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> von <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> herunter.",
+        mac_s2: "Prüfen Sie die Prüfsumme und entpacken Sie. Bei Gatekeeper-Blockade Signatur prüfen:",
+        mac_s3: "Agent lokal starten:",
+        mac_s4: "Öffnen Sie <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 macOS-Handbuch öffnen →",
+        plans_title: "Kommerzielle Pläne & Offizielle Preise",
+        p1_title: "Station / Jährlich",
+        p1_target: "Für Supermärkte, Bäckereien & Einzelhandel",
+        p1_period: "USD / Jahr",
+        p1_f1: "1-Klick Windows-Dienst-Installer",
+        p1_f2: "Unbegrenzte Waagen- & Druckvorgänge",
+        p1_f3: "Keine Test-Wasserzeichen",
+        p1_f4: "Web-Konfigurationsassistent (:8989)",
+        p1_f5: "Direkter technischer Support",
+        p1_cta: "Jahreslizenz kaufen",
+        p2_badge: "BELIEBTESTE WAHL",
+        p2_title: "Unbefristete Station",
+        p2_target: "Lebenslange Lizenz pro Kasse",
+        p2_period: "USD (Einmalig)",
+        p2_f1: "Alles aus dem Stations-Plan",
+        p2_f2: "<strong>Unbefristete Gültigkeit</strong> ohne Verlängerung",
+        p2_f3: "Offline-Aktivierung mit Ed25519-Signatur",
+        p2_f4: "Automatische Druckwarteschlangen-Bereinigung",
+        p2_f5: "Wartungsupdates inklusive",
+        p2_cta: "Unbefristete Lizenz kaufen",
+        p3_badge: "UNBEGRENZTE SKALIERUNG",
+        p3_title: "OEM / White-Label",
+        p3_target: "Für Softwarehäuser & ERP/POS-Anbieter",
+        p3_period: "USD (Einmalig)",
+        p3_f1: "<strong>Unbegrenzte Verteilung</strong> an Ihre Kunden",
+        p3_f2: "Unter Ihrem eigenen Namen und Logo",
+        p3_f3: "<strong>Keine Lizenzgebühren pro Kasse</strong>",
+        p3_f4: "Lizenzgenerator (Keygen) inklusive",
+        p3_f5: "Postman-Collection & OpenAPI 3.0",
+        p3_cta: "OEM-Lizenz kaufen ($390)",
+        footer_brand: "OmniBridge POS™ — Entwickelt von Darwin Padrino",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • E-Mail: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Öffentliches DEMO-Repository:"
+      },
+      it: {
+        page_title: "OmniBridge POS™ — Guida Visiva Interattiva & Demo Hardware",
+        badge_top: "⚡ Soluzione Definitiva in Rust • Nessuna Finestra Ctrl+P",
+        tagline: "Collega qualsiasi app POS Web o Cloud (React, Vue, Laravel, Odoo, WooCommerce) alle periferiche fisiche di cassa in millisecondi tramite chiamate HTTP locali.",
+        cta_download: "📦 Scarica DEMO (v1.3.0)",
+        cta_install: "🛠️ Guida all'installazione (Win / Linux / Mac)",
+        video_title: "Video Demo: Stampa Silenziosa e Bilance in Azione (44 sec)",
+        video_subtitle: "Scopri come OmniBridge POS elimina la finestra di stampa di Chrome e collega bilance e stampanti all'istante:",
+        video_fallback: "Il tuo browser non supporta la riproduzione video HTML5.",
+        cmp_title: "Il Problema dei Browser vs. La Soluzione OmniBridge POS",
+        cmp_old_badge: "❌ PRIMA (Senza Agente)",
+        cmp_old_heading: "L'Incubo della Cassa",
+        cmp_old_desc: "Cliccando su «Paga», Chrome forza la finestra di stampa. Il cassiere perde 5-10 secondi per cliente:",
+        cmp_chrome_title: "🖨️ Stampa — Google Chrome",
+        cmp_chrome_dest: "<strong>Destinazione:</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>Pagine:</strong> Tutto (1 pagina)",
+        cmp_chrome_wait: "⚠️ In attesa del clic manuale su «Stampa»...",
+        cmp_old_result: "📉 Risultato: Code lente ed errori di digitazione manuale del peso.",
+        cmp_new_badge: "✅ ORA (OmniBridge POS)",
+        cmp_new_heading: "Stampa Silenziosa Istantanea (< 15ms)",
+        cmp_new_desc: "L'app web invia un <code>POST /ticket</code> locale. L'agente Rust invia direttamente allo spooler senza popup:",
+        receipt_watermark: "*** MODALITÀ DEMO - OMNIBRIDGE POS ***",
+        receipt_thanks: "GRAZIE PER L'ACQUISTO!",
+        btn_sim_print: "⚡ Simula Stampa Silenziosa Live",
+        sim_title: "Bilancia Elettronica RS232 & Cassetto Portadenaro",
+        scale_heading: "Acquisizione Peso in Tempo Reale",
+        scale_desc: "Rotta: <code>GET http://127.0.0.1:8989/peso</code> — Query diretta su porta COM.",
+        scale_label: "LETTURA DIGITALE BILANCIA",
+        scale_stable: "● PESO STABILE (OK)",
+        btn_w1: "Pesa 0.450 kg",
+        btn_w2: "Pesa 2.380 kg",
+        btn_w3: "Tara (0 kg)",
+        drawer_heading: "Apertura Cassetto Portadenaro (RJ11)",
+        drawer_desc: "Rotta: <code>POST http://127.0.0.1:8989/drawer</code> — Impulso Pin 2 e 5.",
+        drawer_closed: "Cassetto Chiuso",
+        drawer_open: "Cassetto Aperto! (Impulso RJ11 2/5)",
+        btn_drawer: "⚡ Invia Impulso Elettrico di Apertura",
+        dash_title: "Procedura Guidata Visiva & Attivatore Licenze",
+        dash_heading: "Configura la postazione senza toccare codice",
+        dash_desc: "OmniBridge POS include una Procedura Guidata Web su <code>http://127.0.0.1:8989/</code>:",
+        dash_li1: "🔍 <strong>Rilevamento automatico:</strong> Elenco live di porte COM e stampanti OS.",
+        dash_li2: "💾 <strong>Persistenza atomica:</strong> Aggiorna <code>config.toml</code> con backup automatico.",
+        dash_li3: "🔐 <strong>Gestore Licenze:</strong> Attivazione in 1 clic con file <code>.key</code>.",
+        dash_li4: "🛡️ <strong>Verifica 100% Offline:</strong> Firma digitale Ed25519 senza internet.",
+        dash_cta: "Apri Procedura Web Locale (:8989)",
+        mock_title: "PANNELLO DI CONTROLLO — OMNIBRIDGE POS",
+        mock_active: "Attivo :8989",
+        mock_printer_lbl: "Stampante Scontrini:",
+        mock_printer_val: "EPSON TM-T20III (Rilevata)",
+        mock_scale_lbl: "Porta Bilancia:",
+        mock_scale_val: "COM3 / auto (Attiva)",
+        mock_lic_lbl: "Stato Licenza:",
+        mock_lic_val: "Modalità DEMO",
+        mock_tip: "💡 Trascina qui il tuo file <code>license.key</code> per attivare.",
+        code_title: "Integrazione con verifica dei risultati (Frontend JavaScript)",
+        code_desc: "Autorizza l'origine esatta del POS in CORS. Usa <code>Authorization: Bearer</code> con la chiave operativa, mai quella admin. Una risposta accettata dallo spooler non conferma la stampa fisica; gli errori devono fermare il flusso.",
+        code_win_title: "checkout.js — Integrazione diretta con OmniBridge POS",
+        inst_title: "Installazione & Distribuzione per Sistema Operativo",
+        inst_desc: "OmniBridge POS è distribuito come singolo binario nativo leggero (< 5 MB RAM) con script automatici:",
+        win_title: "Installazione Windows (Servizio in Background)",
+        win_pkg: "Pacchetto: omnibridge-pos-windows-x86_64.zip",
+        win_s1: "Scarica <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong> da <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        win_s2: "Verifica il checksum ed estrai in <code>C:\\OmniBridgePackage</code>, separato da <code>C:\\PosAgent</code>.",
+        win_s3: "Apri <strong>PowerShell come Amministratore</strong> ed esegui lo script:",
+        win_s4: "Esegui <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> e apri <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        win_manual: "📘 Apri Manuale Tecnico Windows →",
+        linux_title: "Installazione Linux (Ubuntu, Debian, RHEL, Raspberry Pi)",
+        linux_pkg: "Pacchetto: omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "Scarica <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong> da <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        linux_s2: "Verifica il checksum ed estrai fuori dalla cartella installata. Il servizio systemd richiede il gruppo <code>dialout</code>:",
+        linux_s3: "Installa il servizio <strong>systemd</strong>:",
+        linux_s4: "Apri <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        linux_manual: "📘 Apri Manuale Tecnico Linux →",
+        mac_title: "Installazione macOS (Apple Silicon & Intel)",
+        mac_pkg: "Pacchetto: omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "Scarica <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong> da <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a>.",
+        mac_s2: "Verifica il checksum ed estrai fuori dalla cartella installata. Se Gatekeeper blocca il binario, verifica la firma:",
+        mac_s3: "Avvia l'agente localmente:",
+        mac_s4: "Apri <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>.",
+        mac_manual: "📘 Apri Manuale Tecnico macOS →",
+        plans_title: "Piani Commerciali & Prezzi Ufficiali",
+        p1_title: "Postazione / Annuale",
+        p1_target: "Per supermercati, panetterie e negozi",
+        p1_period: "USD / anno",
+        p1_f1: "Installer 1-clic Servizio Windows",
+        p1_f2: "Letture bilancia e stampe illimitate",
+        p1_f3: "Zero filigrane di valutazione",
+        p1_f4: "Procedura web di configurazione (:8989)",
+        p1_f5: "Supporto tecnico diretto",
+        p1_cta: "Acquista Licenza Annuale",
+        p2_badge: "PIÙ POPOLARE",
+        p2_title: "Postazione Perpetua",
+        p2_target: "Licenza a vita per cassa",
+        p2_period: "USD (Una tantum)",
+        p2_f1: "Tutto incluso nel Piano Postazione",
+        p2_f2: "<strong>Validità perpetua</strong> senza rinnovo",
+        p2_f3: "Attivazione offline con firma Ed25519",
+        p2_f4: "Pulizia automatica coda di stampa",
+        p2_f5: "Aggiornamenti di manutenzione inclusi",
+        p2_cta: "Acquista Licenza Perpetua",
+        p3_badge: "SCALABILITÀ ILLIMITATA",
+        p3_title: "OEM / White-Label",
+        p3_target: "Per Software House e creatori di ERP/POS",
+        p3_period: "USD (Una tantum)",
+        p3_f1: "<strong>Distribuzione illimitata</strong> ai tuoi clienti",
+        p3_f2: "Con il tuo marchio e logo",
+        p3_f3: "<strong>Zero royalty per cassa installata</strong>",
+        p3_f4: "Generatore di licenze (Keygen) incluso",
+        p3_f5: "Collezione Postman & OpenAPI 3.0",
+        p3_cta: "Acquista Licenza OEM ($390)",
+        footer_brand: "OmniBridge POS™ — Sviluppato da Darwin Padrino",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • Email: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "Repository DEMO Pubblico:"
+      },
+      zh: {
+        page_title: "OmniBridge POS™ — 交互式视觉指南与硬件演示",
+        badge_top: "⚡ 终极 Rust 解决方案 • 告别 Ctrl+P 打印弹窗",
+        tagline: "通过本地 HTTP 调用，在毫秒内将任何 Web 或云端 POS 应用（React、Vue、Laravel、Odoo、WooCommerce）连接到物理收银外设。",
+        cta_download: "📦 下载演示版 (v1.3.0)",
+        cta_install: "🛠️ 安装指南 (Win / Linux / Mac)",
+        video_title: "演示视频：静默打印与电子秤实战（44秒）",
+        video_subtitle: "了解 OmniBridge POS 如何彻底消除 Chrome 打印弹窗，并即时连接电子秤与小票打印机：",
+        video_fallback: "您的浏览器不支持直接播放 HTML5 视频。",
+        cmp_title: "传统浏览器痛点 vs. OmniBridge POS 解决方案",
+        cmp_old_badge: "❌ 以前（无代理）",
+        cmp_old_heading: "收银台的噩梦",
+        cmp_old_desc: "在 Web POS 点击“结账”时，Chrome 会强制弹出打印窗口。每位顾客浪费 5 到 10 秒，且无法读取电子秤：",
+        cmp_chrome_title: "🖨️ 打印 — Google Chrome",
+        cmp_chrome_dest: "<strong>目标打印机：</strong> EPSON TM-T20III",
+        cmp_chrome_pages: "<strong>页数：</strong> 全部（1 页）",
+        cmp_chrome_wait: "⚠️ 等待收银员手动点击“打印”...",
+        cmp_old_result: "📉 结果：结账排队缓慢、顾客抱怨以及手动输入重量出错。",
+        cmp_new_badge: "✅ 现在（OmniBridge POS）",
+        cmp_new_heading: "即时静默打印 (< 15ms)",
+        cmp_new_desc: "Web 应用发送本地 <code>POST /ticket</code>。Rust 代理直接发送至系统后台打印队列，无需任何弹窗：",
+        receipt_watermark: "*** 演示模式 - OMNIBRIDGE POS ***",
+        receipt_thanks: "感谢您的惠顾！",
+        btn_sim_print: "⚡ 实时模拟静默打印",
+        sim_title: "RS232 电子秤与钱箱弹出",
+        scale_heading: "实时重量采集",
+        scale_desc: "路由：<code>GET http://127.0.0.1:8989/peso</code> — 直接查询 COM 串口。",
+        scale_label: "电子秤数字读数",
+        scale_stable: "● 重量稳定 (OK)",
+        btn_w1: "称重 0.450 kg",
+        btn_w2: "称重 2.380 kg",
+        btn_w3: "去皮 (0 kg)",
+        drawer_heading: "钱箱弹出控制 (RJ11)",
+        drawer_desc: "路由：<code>POST http://127.0.0.1:8989/drawer</code> — 第 2/5 针脚电脉冲。",
+        drawer_closed: "钱箱已关闭",
+        drawer_open: "钱箱已打开！（RJ11 脉冲）",
+        btn_drawer: "⚡ 触发开箱电脉冲",
+        dash_title: "可视化配置向导与主机许可证激活",
+        dash_heading: "无需编写代码即可配置收银终端",
+        dash_desc: "OmniBridge POS 内置可视化向导，通过浏览器访问 <code>http://127.0.0.1:8989/</code>：",
+        dash_li1: "🔍 <strong>智能自动检测：</strong> 实时列出串口 COM 与操作系统打印机名称。",
+        dash_li2: "💾 <strong>原子化持久化：</strong> 安全更新 <code>config.toml</code> 并自动备份。",
+        dash_li3: "🔐 <strong>内置许可证管理：</strong> 实时有效期指示与一键 <code>.key</code> 文件激活。",
+        dash_li4: "🛡️ <strong>100% 离线验证：</strong> Ed25519 数字签名，收银台无需联网。",
+        dash_cta: "打开本地 Web 向导 (:8989)",
+        mock_title: "控制面板 — OMNIBRIDGE POS",
+        mock_active: "运行中 :8989",
+        mock_printer_lbl: "小票打印机：",
+        mock_printer_val: "EPSON TM-T20III（已检测）",
+        mock_scale_lbl: "电子秤端口：",
+        mock_scale_val: "COM3 / auto（活动）",
+        mock_lic_lbl: "许可证状态：",
+        mock_lic_val: "DEMO 模式",
+        mock_tip: "💡 将您的 <code>license.key</code> 文件拖到此处即可激活。",
+        code_title: "带结果校验的集成示例（前端 JavaScript）",
+        code_desc: "请在 CORS 中授权准确的 POS 来源。启用 API 密钥时请使用 <code>Authorization: Bearer</code> 传递操作密钥，切勿在公开页面嵌入真实密钥。打印队列接收成功不代表物理出纸，出错必须中断流程。",
+        code_win_title: "checkout.js — 与 OmniBridge POS 直接集成",
+        inst_title: "各操作系统安装与部署指南",
+        inst_desc: "OmniBridge POS 以超轻量级原生单文件（< 5 MB 内存）及自动化脚本分发：",
+        win_title: "Windows 安装（后台永久服务）",
+        win_pkg: "安装包：omnibridge-pos-windows-x86_64.zip",
+        win_s1: "从 <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> 下载 <strong><code>omnibridge-pos-windows-x86_64.zip</code></strong>。",
+        win_s2: "校验哈希并解压至 <code>C:\\OmniBridgePackage</code>（与 <code>C:\\PosAgent</code> 分开）。",
+        win_s3: "以<strong>管理员身份打开 PowerShell</strong> 并运行安装脚本：",
+        win_s4: "运行 <code>.\\scripts\\diagnose_service.ps1 -Port 8989</code> 并打开 <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>。",
+        win_manual: "📘 打开 Windows 技术手册 →",
+        linux_title: "Linux 安装（Ubuntu、Debian、RHEL、树莓派）",
+        linux_pkg: "安装包：omnibridge-pos-linux-x86_64.tar.gz",
+        linux_s1: "从 <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> 下载 <strong><code>omnibridge-pos-linux-x86_64.tar.gz</code></strong>。",
+        linux_s2: "校验哈希并解压。systemd 服务需要 <code>dialout</code> 用户组：",
+        linux_s3: "安装 <strong>systemd</strong> 服务：",
+        linux_s4: "在浏览器打开 <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>。",
+        linux_manual: "📘 打开 Linux 技术手册 →",
+        mac_title: "macOS 安装（Apple Silicon 与 Intel）",
+        mac_pkg: "安装包：omnibridge-pos-macos-arm64.tar.gz",
+        mac_s1: "从 <a href=\"https://github.com/dpadrino/omnibridge-pos-demo/releases\" target=\"_blank\" style=\"color: #38BDF8;\">GitHub Releases</a> 下载 <strong><code>omnibridge-pos-macos-arm64.tar.gz</code></strong>。",
+        mac_s2: "校验哈希并解压。若 Gatekeeper 拦截，请与管理员核实签名：",
+        mac_s3: "本地运行代理：",
+        mac_s4: "打开 <a href=\"http://127.0.0.1:8989/\" target=\"_blank\" style=\"color: #38BDF8;\">http://127.0.0.1:8989/</a>。",
+        mac_manual: "📘 打开 macOS 技术手册 →",
+        plans_title: "商业授权方案与官方定价",
+        p1_title: "单机版 / 年付",
+        p1_target: "适用于超市、烘焙店与零售门店",
+        p1_period: "USD / 年",
+        p1_f1: "一键安装为 Windows 后台服务",
+        p1_f2: "无限次电子秤读取与打印",
+        p1_f3: "无任何评估水印",
+        p1_f4: "Web 图形配置向导 (:8989)",
+        p1_f5: "直接上线技术支持",
+        p1_cta: "购买年度授权",
+        p2_badge: "零售最受欢迎",
+        p2_title: "单机版 / 永久买断",
+        p2_target: "每台收银机终身永久授权",
+        p2_period: "USD（一次性买断）",
+        p2_f1: "包含单机版全部功能",
+        p2_f2: "<strong>永久有效</strong>，无需每年续费",
+        p2_f3: "Ed25519 数字签名离线激活",
+        p2_f4: "自动清理系统打印队列",
+        p2_f5: "包含维护更新",
+        p2_cta: "购买永久授权",
+        p3_badge: "无限扩展",
+        p3_title: "OEM / 白标定制",
+        p3_target: "适用于软件公司与 ERP/POS 开发商",
+        p3_period: "USD（一次性买断）",
+        p3_f1: "<strong>向您的所有客户无限分发</strong>",
+        p3_f2: "使用您自己的品牌名称与标志",
+        p3_f3: "<strong>每台收银机零版权费</strong>",
+        p3_f4: "包含客户许可证生成器 (Keygen)",
+        p3_f5: "Postman 集合与 OpenAPI 3.0 规范",
+        p3_cta: "购买 OEM 授权 ($390)",
+        footer_brand: "OmniBridge POS™ — 由 Darwin Padrino 开发",
+        footer_contact: "WhatsApp: <strong>+58 412-6165227</strong> • 邮箱: <strong>drinowar@gmail.com</strong>",
+        footer_repo: "公开 DEMO 仓库："
+      }
+    };
+    const DEMO_LANGS = ["en", "es", "pt", "fr", "de", "it", "zh"];
+    let currentDemoLang = "en";
+    try {
+      const q = new URLSearchParams(location.search).get("lang");
+      const stored = localStorage.getItem("omnibridge_demo_lang");
+      if (DEMO_LANGS.includes(q)) currentDemoLang = q;
+      else if (DEMO_LANGS.includes(stored)) currentDemoLang = stored;
+    } catch (_) {}
+    function setDemoLang(lang) {
+      currentDemoLang = DEMO_LANGS.includes(lang) ? lang : "en";
+      try { localStorage.setItem("omnibridge_demo_lang", currentDemoLang); } catch (_) {}
+      const dict = DEMO_I18N[currentDemoLang] || DEMO_I18N.en;
+      document.documentElement.lang = currentDemoLang;
+      document.title = dict.page_title;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      const sel = document.getElementById("demo-lang-select");
+      if (sel) sel.value = currentDemoLang;
+    }
+    setDemoLang(currentDemoLang);
   </script>
 </body>
 </html>

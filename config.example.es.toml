@@ -1,0 +1,182 @@
+# Configuración de pos-peripherals-agent (Agente Local POS en Rust)
+# Guía técnica completa para técnicos: docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md
+# Panel autenticado: los 35 campos no secretos son editables y requieren reinicio.
+# Tarjetas = estado activo; formulario = valores guardados. Guardar no activa cambios.
+# Claves solo manuales. Guardado reserializa TOML (no conserva comentarios).
+# No editar simultaneamente desde agentes/editores distintos.
+
+[server]
+# MODO A (ESTÁNDAR DE INSTALACIÓN): host = "127.0.0.1" y api_key = "".
+#   El agente solo es accesible desde esta misma caja; no se abren puertos en el Firewall.
+#   El ERP web en esta caja llama a http://127.0.0.1:8989 y su dominio exacto va en cors_origins.
+# MODO B (AVANZADO, solo red cableada y confiable): host = "0.0.0.0" (o IP de LAN) + api_key obligatoria
+#   + regla de Firewall restringida a la subred. La clave la envía un servidor/cliente nativo, nunca el navegador.
+host = "127.0.0.1"
+
+# En red, alias health/status (incluidos biometricos) requieren api_key.
+# GET /api/v1/health/live es publico: solo {"status":"ok"}, sin verificar hardware.
+# La administración (panel, config, licencias, mantenimiento, enrolamiento) solo opera en loopback.
+
+# Puerto HTTP principal unificado (por defecto 8989, centraliza Báscula, Gaveta, Tickets, Etiquetas, Matriz y Dashboard)
+port = 8989
+
+# Puertos secundarios opcionales (0 = deshabilitados para operar exclusivamente en el puerto unificado 8989)
+legacy_print_port = 0
+legacy_label_port = 0
+
+# Orígenes exactos del POS web autorizados para llamadas desde el navegador (pesar, imprimir, gaveta).
+# Lista vacía bloquea solicitudes con Origin; no usar "*".
+# Editable desde el dashboard: un origen http(s)://sitio[:puerto], sin rutas.
+# Si se omite la clave, se cargan los sitios comerciales históricos predeterminados;
+# una lista explícita los reemplaza (incluido [] para retirarlos todos).
+cors_origins = []
+
+# Para un bind distinto de loopback, configurar una clave aleatoria y enviarla como
+# Authorization: Bearer <key> o x-api-key. En loopback, clientes de navegador deben
+# tener su origen exacto en cors_origins; clientes nativos locales pueden usar loopback.
+# No incluir una clave real en el frontend web ni versionarla en el repositorio.
+api_key = ""
+# Administración bloqueada hasta configurar una clave aleatoria de 32 a 256 bytes,
+# distinta de api_key. Login local: /admin/login. Sesión HttpOnly de 30 minutos.
+# Clientes nativos administrativos: Authorization: Bearer <admin_key>.
+# No editable desde API/UI; rotar en este archivo y reiniciar (revoca sesiones).
+# Proteger config.toml y sus copias con permisos del usuario del servicio.
+admin_key = ""
+
+[scale]
+# Puerto serial donde está conectada la báscula física:
+# "auto" (Recomendado): Escanea y reconoce automáticamente el puerto COM/USB activo.
+# O especificar puerto fijo:
+# Windows: "COM1", "COM3", "COM4", etc.
+# Linux: "/dev/ttyUSB0", "/dev/ttyACM0"
+# macOS: "/dev/cu.usbserial-110", etc.
+port = "auto"
+
+# Velocidad de comunicación en baudios (comúnmente 9600 o 4800)
+baud_rate = 9600
+
+# Formato serial: "8N1" (predeterminado) o "7E1".
+serial_format = "8N1"
+# Sondeo: "w_then_p" (predeterminado), "w" (solo W + CR/LF) o "none" (stream continuo pasivo sin sondeo).
+poll_command = "w_then_p"
+# Opcionales: si se omiten, se conserva el comportamiento del controlador/crate.
+# dtr = false
+# rts = false
+#
+# Perfiles típicos de conexión:
+# 1) USB-Serial CH340 / estándar: port = "auto", serial_format = "8N1", poll_command = "w_then_p"
+# 2) COM nativo RS-232 (ej. Tecniscale TBG-30 en COM1): port = "COM1", serial_format = "7E1", poll_command = "w", dtr = false, rts = false
+# 3) USB-CDC nativo (usbser.inf, stream continuo): port = "COM10", serial_format = "8N1", poll_command = "none", dtr = true, rts = true
+
+# Tiempo límite de espera de lectura en milisegundos
+timeout_ms = 1000
+
+# Modo de simulación global:
+# false (RECOMENDADO EN PRODUCCIÓN): Si la báscula física no está conectada, retorna error HTTP 503
+# y NUNCA genera pesos fantasmas o aleatorios, protegiendo las ventas del negocio.
+# true (SOLO DESARROLLO): Permite emulación si no hay báscula física y acepta flags de simulación.
+# Con false, las peticiones ?simulate, ?mock, ?test, ?weight, ?unit o ?stable se rechazan con HTTP 403.
+simulation_mode = false
+
+[printer]
+# Orígenes de los servidores desde los que el agente puede descargar PDFs para imprimir.
+# Independiente de server.cors_origins (este autoriza al navegador; allowed_download_origins autoriza al servidor de PDFs).
+# [] conserva las descargas actuales; al llenar la lista, solo se permiten esos orígenes (sin rutas del PDF).
+# No omite protecciones anti-SSRF, límites de tamaño ni bloqueo de redirecciones.
+allowed_download_origins = []
+# Nombre exacto o "auto" de la impresora térmica de tickets en el Sistema Operativo
+# Ejemplos en Windows: "auto", "POS-80", "Xprinter XP-58", "Generic / Text Only"
+default_printer = "auto"
+
+# Nombre exacto o "auto" de la impresora térmica de etiquetas TSPL/ZPL en el Sistema Operativo
+# Ejemplos: "auto", "3nStar 4B-2054L", "4BARCODE 4B-2054L", "Xprinter XP-365B", "Zebra GK420t"
+default_label_printer = "auto"
+
+# Nombre exacto de la impresora de matriz de punto (forma continua) en el Sistema Operativo
+# Ejemplos: "EPSON LX-350 ESC/P", "EPSON LX-300+", "FX-890", "OKI ML320", "Generic / Text Only"
+default_matrix_printer = "Generic / Text Only"
+
+# Nombre exacto o "auto" de la impresora láser / multifuncional para documentos (A4 / Carta)
+# Ejemplos: "HP LaserJet Pro MFP M428fdw", "EPSON EcoTank L3250", "Canon PIXMA G3110", "Brother HL-L2360D", "auto"
+default_document_printer = "auto"
+
+# Palabras clave adicionales para auto-detección heurística de ticketeras (opcional)
+# extra_pos_keywords = ["CAJA1", "FACTURACION", "RECEPCION"]
+
+# Palabras clave adicionales para auto-detección heurística de etiquetadoras (opcional)
+# extra_label_keywords = ["CARNICERIA", "CHARCUTERIA", "PESAJE"]
+
+# Palabras clave adicionales para auto-detección heurística de impresoras de matriz/forma continua (opcional)
+# extra_matrix_keywords = ["LX-350", "LX-300", "FX-890", "LQ-590", "ML320", "FORMA CONTINUA"]
+
+# Palabras clave adicionales para auto-detección heurística de impresoras láser/documentos (opcional)
+# extra_document_keywords = ["OFICINA", "GERENCIA", "ADMINISTRACION", "REPORTE", "COLOR"]
+
+# Ruta del ejecutable SumatraPDF en Windows para impresión silenciosa de PDFs
+# Ubicación predeterminada exacta en C:\PosAgent (o se auto-detecta si está en tools\ o installer\tools\)
+sumatra_path = "C:\\PosAgent\\installer\\tools\\SumatraPDF.exe"
+
+# Plantilla legacy persistida. No personaliza la ejecucion: el motor utiliza
+# argumentos internos seguros para impresion silenciosa y escalado por familia.
+sumatra_args = "-print-to {printer} -print-settings noscale -silent {file}"
+
+# Tamaño máximo permitido para descargas remotas de PDFs en megabytes (protección contra OOM)
+max_download_size_mb = 10
+
+# Política de descargas en red privada (RFC 1918):
+# false (RECOMENDADO): Bloquea descargas hacia IPs privadas para prevenir ataques SSRF.
+# true: Permite descargas desde servidores ERP locales de tienda (192.168.x.x, 10.x.x.x).
+# NOTA: 127.0.0.1 (loopback) y 169.254.169.254 (metadata cloud) se bloquean SIEMPRE incondicionalmente.
+allow_private_network_downloads = false
+# Tiempo límite de espera para impresión y procesos externos en segundos
+print_timeout_sec = 30
+# Verificación pre-flight antes de encolar (rechaza Offline/Paused/PaperOut/Error/puerto FILE: con HTTP 503)
+verify_printer_ready = true
+# Espera post-flight en ms (400-1000 ms) para comprobar drenado del spooler o trabajos retenidos/en error
+post_flight_delay_ms = 600
+
+[biometric]
+# Habilitar integración de hardware biométrico externo (captahuellas USB o relojes checadores de pared)
+enabled = false
+
+# Tipo de dispositivo:
+# "network_clock": Reloj checador de pared TCP/IP (protocolo ZKTeco / UDP/TCP puerto 4370)
+# "usb_desktop": Adaptador USB reservado, sin deteccion ni captura implementadas.
+# El enrolamiento USB/red retorna 501; no genera plantillas sinteticas.
+# USB con push_enabled permite consultar solo los marcajes Push en memoria.
+# Red: handshake TCP/UDP y lectura TCP de 40 bytes; transferencias por bloques no implementadas.
+device_type = "network_clock"
+
+# Dirección IP del reloj checador en la red local
+clock_ip = "192.168.1.201"
+
+# Puerto de comunicación del reloj checador (por defecto 4370 para protocolo ZKTeco)
+clock_port = 4370
+
+# Identificadores USB reservados (configurarlos no prueba deteccion, captura ni certificacion)
+# usb_vendor_id = 6997
+# usb_product_id = 288
+
+# Intervalo en segundos para sincronización pull periódica de marcajes hacia el ERP
+pull_interval_seconds = 300
+
+# Habilitar receptor de eventos Push automáticos del reloj (ADMS Push)
+# Cache volatil: los marcajes se pierden al reiniciar; persistir en el ERP.
+push_enabled = true
+
+[rongta_scales]
+# Sincronización directa en red local (LAN) para Básculas Etiquetadoras Rongta RLS1100 / RLS1000
+enabled = true
+
+# Lista de direcciones IP de las básculas Rongta en la tienda (ej. ["192.168.1.201", "192.168.1.202"])
+ips = []
+
+# Puerto TCP de sincronización de la báscula Rongta RLS1100 (por defecto 4001)
+port = 4001
+
+# Tiempo de espera de conexión/escritura por báscula en milisegundos
+timeout_ms = 2500
+
+# Directorio local donde se guarda automáticamente el archivo PLU_RONGTA_LATEST.txt compatible con RLS1000
+export_dir = "plu_exports"
+

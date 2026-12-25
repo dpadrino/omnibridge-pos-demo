@@ -1,3 +1,13 @@
+# Deployment and Installation Guide: pos-peripherals-agent
+
+**English** | [Español](DEPLOYMENT_GUIDE.es.md)
+
+This guide details how to install, build, and run **`pos-peripherals-agent`** in both **Development** and **Production** environments across **Windows**, **Linux**, and **macOS**.
+
+> For the complete Spanish version, see [DEPLOYMENT_GUIDE.es.md](DEPLOYMENT_GUIDE.es.md).
+
+---
+
 # Guía de Implementación e Instalación: pos-peripherals-agent
 
 Esta guía detalla los pasos para instalar, compilar y ejecutar **`pos-peripherals-agent`** tanto en entornos de **Desarrollo** como de **Producción**, desglosada por sistema operativo (**Windows**, **Linux** y **macOS**).

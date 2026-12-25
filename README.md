@@ -2,7 +2,7 @@
 
 **English** | [Español](README.es.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.2.2_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Preview](https://img.shields.io/badge/Base-1.3.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
 
 Native POS peripheral agent with local HTTP interfaces for serial scales,
 receipt/label/matrix/document printing and cash drawers. This public repository
@@ -12,7 +12,7 @@ the private Rust source**.
 ## Download and build identity
 
 [Download the current evaluation preview](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-The base version stays **1.2.2** during this evaluation sprint. Stable tags and
+The base version stays **1.3.0** during this evaluation sprint. Stable tags and
 historical releases are not overwritten; `preview` is a prerelease, not `latest`.
 
 Packages are compiled in the agent's GitHub Actions for:
@@ -65,7 +65,7 @@ success. Failed updates remain failures even if recovery succeeds. The port
 argument checks availability; it does not change saved configuration.
 Gatekeeper quarantine is not removed automatically.
 
-[Deployment and recovery guide](docs/DEPLOYMENT_GUIDE.md) | [Technical Configuration & Operation Guide](docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md) | [Windows Scale (COM/USB-CH340/USB-CDC) & POS-80 SOP](docs/WINDOWS_SCALE_AND_PRINTER_POE.md) |
+[Deployment and recovery guide](docs/DEPLOYMENT_GUIDE.md) | [Technical Configuration & Operation Guide](docs/TECHNICAL_CONFIGURATION_AND_OPERATION_GUIDE.md) | [Windows Scale (COM/USB-CH340/USB-CDC) & POS-80 SOP](docs/WINDOWS_SCALE_AND_PRINTER_POE.md) |
 [Pilot acceptance playbook](docs/PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.md)
 
 ## Configuration, security and integration

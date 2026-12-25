@@ -1,3 +1,13 @@
+# Standard Operating Procedure (SOP): Serial Scales (COM / USB-CH340 / USB-CDC) and POS-80 Printers on Windows
+
+**English** | [Español](WINDOWS_SCALE_AND_PRINTER_POE.es.md)
+
+> **Purpose:** Unified technical guide to diagnose, resolve, and permanently harden serial scale and POS-80 thermal printer connections on Windows 10 / 11 POS stations running **OmniBridge POS (`:8989`)**.
+
+> For the complete Spanish version, see [WINDOWS_SCALE_AND_PRINTER_POE.es.md](WINDOWS_SCALE_AND_PRINTER_POE.es.md).
+
+---
+
 # Procedimiento Operativo Estándar (POE): Básculas Seriales (COM / USB-CH340 / USB-CDC) e Impresoras POS-80 en Windows
 
 > **Propósito:** Guía técnica unificada para diagnosticar, resolver y blindar permanentemente la conexión de básculas seriales e impresoras térmicas POS-80 en estaciones de caja Windows 10 / 11 con **OmniBridge POS (`:8989`)**.

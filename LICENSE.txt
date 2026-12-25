@@ -1,4 +1,31 @@
 ================================================================================
+OMNIBRIDGE POS™ — COMMERCIAL END-USER LICENSE AGREEMENT (EULA) [ENGLISH]
+================================================================================
+
+Software Version     : 1.1.2
+Release Date         : October 4, 2026 (2026-10-04)
+Author & Rights Holder: Darwin Padrino <drinowar@gmail.com>
+Product              : OmniBridge POS™ (Universal POS Peripherals Gateway)
+Copyright            : (c) 2026 Darwin Padrino. All rights reserved.
+
+IMPORTANT — READ CAREFULLY BEFORE INSTALLING, COPYING, OR USING THIS SOFTWARE:
+This End-User License Agreement ("EULA") is a legally binding agreement between
+You (an individual or legal entity, "Licensee") and Darwin Padrino ("Licensor"),
+exclusive owner of all copyrights, trademarks, and intellectual property of
+"OmniBridge POS" (including binaries, scripts, installers, and documentation).
+
+1. COMMERCIAL LICENSE GRANT: Subject to a valid `license.key`, Licensor grants
+a non-exclusive, non-transferable license according to the purchased tier
+(Annual Station, Perpetual Station, or OEM / White-Label). Without a valid
+commercial license, the software operates in Evaluation/DEMO mode with daily
+print limits, bounded scale sessions, and evaluation watermarks.
+2. RESTRICTIONS: Reverse engineering, decompilation, or redistribution without
+an active OEM license is prohibited.
+3. DISCLAIMER OF WARRANTY: Provided "AS IS" without warranty of any kind.
+
+(Versión oficial en Español a continuación / Official Spanish version below)
+
+================================================================================
 OMNIBRIDGE POS™ — ACUERDO DE LICENCIA DE USUARIO FINAL Y DERECHOS PROPIETARIOS
 COMMERCIAL END-USER LICENSE AGREEMENT (EULA)
 ================================================================================

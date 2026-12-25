@@ -3,9 +3,9 @@
 ; Compatible con instalación gráfica (asistente) e instalación desatendida (/VERYSILENT)
 
 #define MyAppName "OmniBridge POS"
-#define MyAppVersion "1.2.3"
+#define MyAppVersion "1.3.0"
 #define MyAppPublisher "Darwin Padrino"
-#define MyAppURL "https://github.com/dpadrino/pos-peripherals-agent"
+#define MyAppURL "https://github.com/dpadrino/omnibridge-pos-demo"
 #define MyAppExeName "pos-peripherals-agent.exe"
 #ifndef AgentBinary
 #define AgentBinary "..\target\release\pos-peripherals-agent.exe"
@@ -25,7 +25,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=no
 PrivilegesRequired=admin
 OutputDir=output
-OutputBaseFilename=OmniBridgePOS_Setup_v1.2.3
+OutputBaseFilename=OmniBridgePOS_Setup_v1.3.0
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -34,8 +34,8 @@ RestartApplications=no
 LicenseFile=..\LICENSE.txt
 
 [Languages]
-Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"

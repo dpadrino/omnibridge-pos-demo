@@ -4,7 +4,13 @@
 
 URL="http://127.0.0.1:8989/#config-wizard"
 
-echo "Abriendo Asistente de Configuración de OmniBridge POS..."
+if [[ "${LANG:-en}" == es* ]]; then
+    echo "Abriendo Asistente de Configuración de OmniBridge POS..."
+    MSG_FALLBACK="Abra en su navegador la siguiente dirección para configurar:"
+else
+    echo "Opening OmniBridge POS Configuration Wizard..."
+    MSG_FALLBACK="Open the following address in your browser to configure:"
+fi
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
     # macOS: Abrir en el navegador predeterminado
@@ -17,6 +23,6 @@ elif command -v chromium-browser >/dev/null 2>&1; then
 elif command -v xdg-open >/dev/null 2>&1; then
     xdg-open "$URL"
 else
-    echo "Abra en su navegador la siguiente dirección para configurar:"
+    echo "$MSG_FALLBACK"
     echo "$URL"
 fi

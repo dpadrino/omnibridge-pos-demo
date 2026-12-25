@@ -2,7 +2,7 @@
 
 **Español** | [English](README.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.2.2_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Preview](https://img.shields.io/badge/Base-1.3.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
 
 Agente nativo de periféricos POS con API HTTP local para básculas seriales,
 impresión de tickets/etiquetas/matriz/documentos y gavetas. Este repositorio
@@ -12,7 +12,7 @@ el código Rust privado**.
 ## Descarga e identidad de compilación
 
 [Descargar el preview actual de evaluación](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-La versión base se mantiene en **1.2.2** durante este sprint de evaluación.
+La versión base se mantiene en **1.3.0** durante este sprint de evaluación.
 No se sobrescriben tags estables ni releases históricos; `preview` es un
 prerelease, no `latest`.
 
@@ -65,8 +65,8 @@ del reemplazo, retienen respaldos y comprueban gestor + HTTP antes de anunciar
 indicado solo selecciona la comprobación; no modifica la configuración guardada.
 No se elimina automáticamente la cuarentena de Gatekeeper.
 
-[Guía de despliegue y recuperación](docs/DEPLOYMENT_GUIDE.md) | [Guía técnica de configuración y operación](docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md) | [POE Windows: Básculas (COM/USB-CH340/USB-CDC) y POS-80](docs/WINDOWS_SCALE_AND_PRINTER_POE.md) |
-[Aceptación y diagnóstico en pilotos](docs/PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.md)
+[Guía de despliegue y recuperación](docs/DEPLOYMENT_GUIDE.es.md) | [Guía técnica de configuración y operación](docs/GUIA_TECNICA_CONFIGURACION_Y_OPERACION.md) | [POE Windows: Básculas (COM/USB-CH340/USB-CDC) y POS-80](docs/WINDOWS_SCALE_AND_PRINTER_POE.es.md) |
+[Aceptación y diagnóstico en pilotos](docs/PILOT_DEPLOYMENT_AND_DIAGNOSTICS_PLAYBOOK.es.md)
 
 ## Configuración, seguridad e integración
 

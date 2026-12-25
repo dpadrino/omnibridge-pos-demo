@@ -1,3 +1,15 @@
+# Preliminary POS Hardware Candidate Matrix
+
+**English** | [Español](HARDWARE_COMPATIBILITY_MATRIX.es.md)
+
+## OmniBridge POS™ — Universal Rust Microservice for Point of Sale
+
+**Validation status: no hardware models have been formally certified with physical tests recorded in this repository.**
+
+> For the complete Spanish version, see [HARDWARE_COMPATIBILITY_MATRIX.es.md](HARDWARE_COMPATIBILITY_MATRIX.es.md).
+
+---
+
 # Matriz Preliminar de Candidatos de Hardware POS
 
 ## OmniBridge POS™ — Microservicio Universal en Rust para Punto de Venta
