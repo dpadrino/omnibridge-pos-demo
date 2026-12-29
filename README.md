@@ -2,7 +2,7 @@
 
 **English** | [Español](README.es.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.3.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Release](https://img.shields.io/badge/Release-v1.3.0-blue.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/v1.3.0)
 
 Native POS peripheral agent with local HTTP interfaces for serial scales,
 receipt/label/matrix/document printing and cash drawers. This public repository
@@ -11,9 +11,7 @@ the private Rust source**.
 
 ## Download and build identity
 
-[Download the current evaluation preview](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-The base version stays **1.3.0** during this evaluation sprint. Stable tags and
-historical releases are not overwritten; `preview` is a prerelease, not `latest`.
+[Download the official v1.3.0 release](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/v1.3.0) (`Latest`).
 
 Packages are compiled in the agent's GitHub Actions for:
 

@@ -2,7 +2,7 @@
 
 **Español** | [English](README.md)
 
-[![Preview](https://img.shields.io/badge/Base-1.3.0_preview-orange.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview)
+[![Release](https://img.shields.io/badge/Release-v1.3.0-blue.svg)](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/v1.3.0)
 
 Agente nativo de periféricos POS con API HTTP local para básculas seriales,
 impresión de tickets/etiquetas/matriz/documentos y gavetas. Este repositorio
@@ -11,10 +11,7 @@ el código Rust privado**.
 
 ## Descarga e identidad de compilación
 
-[Descargar el preview actual de evaluación](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/preview).
-La versión base se mantiene en **1.3.0** durante este sprint de evaluación.
-No se sobrescriben tags estables ni releases históricos; `preview` es un
-prerelease, no `latest`.
+[Descargar la versión oficial v1.3.0](https://github.com/dpadrino/omnibridge-pos-demo/releases/tag/v1.3.0) (`Latest`).
 
 GitHub Actions del agente compila los paquetes de:
 
